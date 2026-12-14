@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-tags="compact-2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,15 +69,33 @@ details.tagbox > summary::after { content: "+"; font-family: var(--font-latin); 
 details.tagbox[open] > summary::after { content: "–"; }
 .taggroup { margin-top: 0.9rem; }
 .taggroup h3 { margin: 0 0 0.35rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.12rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 500; font-size: 0.82rem; line-height: 1.6; cursor: pointer; min-height: 1.95rem; transition: border-color 0.15s, color 0.15s; }
-.chip small { font-family: var(--font-latin); font-size: 0.78rem; color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.05rem 0.6rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 500; font-size: 0.75rem; line-height: 1.5; cursor: pointer; min-height: 1.6rem; white-space: nowrap; transition: border-color 0.15s, color 0.15s; }
+.chip small { font-family: var(--font-latin); font-size: 0.72rem; color: var(--faint); }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .chip[aria-pressed="true"] small { color: rgba(255,255,255,0.85); }
 .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .more { border-style: dashed; color: var(--muted); }
-.active-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+.active-row { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; font-size: 0.72rem; color: var(--muted); margin-left: auto; }
+.active-row:empty { display: none; }
+.tagbar { display: flex; align-items: center; gap: 0.6rem 0.9rem; flex-wrap: wrap; margin-top: 0.9rem; }
+.tagbar-label { font-family: var(--font-latin); font-size: 0.85rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+.cattabs { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; max-width: 100%; }
+.cattabs::-webkit-scrollbar { display: none; }
+.cattab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.8rem; padding: 0.05rem 0.75rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.cattab small { font-family: var(--font-latin); font-weight: 600; font-size: 0.8rem; color: var(--accent); }
+.cattab::after { content: "⌄"; font-size: 0.7rem; color: var(--faint); transform: translateY(-1px); }
+.cattab:hover { border-color: var(--ink); }
+.cattab[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cattab[aria-expanded="true"]::after { content: "⌃"; color: #fff; }
+.cattab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tagline { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--line); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; -webkit-overflow-scrolling: touch; }
+.tagline[hidden] { display: none; }
+.tagline .chips { flex-wrap: nowrap; }
+.tagline .lbl { flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+.tagline .sep { flex: 0 0 auto; width: 1px; height: 1.1rem; background: var(--line-strong); }
+.panel { padding-top: 1rem; }
 .active-row:empty { display: none; }
 
 /* ---- list ---- */
@@ -138,6 +156,13 @@ details.tagbox[open] > summary::after { content: "–"; }
 .colophon p { margin: 0.1rem 0; }
 
 @media (max-width: 699px) {
+  .toolbar { grid-template-columns: 1fr auto; gap: 0.6rem; }
+  .toolbar .field:first-child { grid-column: 1 / -1; }
+  .active-row { margin-left: 0; }
+  .cattab { padding: 0.05rem 0.6rem; font-size: 0.74rem; }
+  .btn-pop { padding: 0.3rem 0.9rem; min-height: 2.3rem; }
+  .field input, .field select { min-height: 2.3rem; }
+
   .hero { grid-template-columns: 1fr; padding-top: 2.2rem; }
   .lede { grid-column: 1; }
   .stats { grid-column: 1; grid-row: auto; }
@@ -198,11 +223,12 @@ details.tagbox[open] > summary::after { content: "–"; }
           <button type="button" id="clear" class="btn-pop clear">リセット</button>
         </div>
       </form>
-      <div id="active" class="active-row" aria-label="選択中のタグ"></div>
-      <details class="tagbox" id="tagbox" open>
-        <summary>タグで絞り込む</summary>
-        <div id="taggroups"></div>
-      </details>
+      <div class="tagbar" role="group" aria-label="タグの種類">
+        <span class="tagbar-label">タグ</span>
+        <div id="cattabs" class="cattabs"></div>
+        <div id="active" class="active-row" aria-label="選択中のタグ"></div>
+      </div>
+      <div id="tagline" class="tagline" aria-live="polite"></div>
     </section>
 
     <div class="result-head">
@@ -317,7 +343,7 @@ function dayShift(iso, days) {
 }
 
 /* ============ 状態 ============ */
-const state = { sel: new Set(), q: "", sort: "new", compact: false, expandWard: false };
+const state = { sel: new Set(), q: "", sort: "new", compact: false, expandWard: false, openCat: "" };
 let items = []; // { raw, idx, tags:[{cat,name}], keys:Set("cat:name") }
 let tagIndex = new Map(); // "cat:name" -> count
 let affiliate = { amazon: [] };
@@ -415,28 +441,46 @@ function orderedNames(cat) {
   if (fixed) return names.sort((a, b) => (fixed.indexOf(a) < 0 ? 99 : fixed.indexOf(a)) - (fixed.indexOf(b) < 0 ? 99 : fixed.indexOf(b)));
   return names.sort((a, b) => tagIndex.get(key(cat, b)) - tagIndex.get(key(cat, a)) || a.localeCompare(b, "ja"));
 }
-function renderTagGroups() {
-  const root = document.getElementById("taggroups");
+const TAB_DEFS = [
+  { id: "new", label: "新着", cats: ["new"] },
+  { id: "area", label: "エリア", cats: ["pref", "ward"] },
+  { id: "rent", label: "家賃", cats: ["rent"] },
+  { id: "size", label: "広さ", cats: ["size"] },
+  { id: "layout", label: "間取り", cats: ["layout"] },
+  { id: "feat", label: "こだわり", cats: ["feat"] },
+  { id: "site", label: "サイト", cats: ["site"] },
+];
+function selectedCount(cats) { let n = 0; for (const k of state.sel) if (cats.includes(k.slice(0, k.indexOf(":")))) n += 1; return n; }
+function renderCatTabs() {
+  const root = document.getElementById("cattabs");
   root.replaceChildren();
-  for (const cat of CATS) {
-    const names = orderedNames(cat.id);
+  for (const t of TAB_DEFS) {
+    if (!t.cats.some((c) => orderedNames(c).length)) continue;
+    const b = el("button", "cattab", t.label);
+    b.type = "button";
+    const n = selectedCount(t.cats);
+    if (n) b.appendChild(el("small", "", String(n)));
+    b.setAttribute("aria-expanded", String(state.openCat === t.id));
+    b.addEventListener("click", () => { state.openCat = state.openCat === t.id ? "" : t.id; render(); });
+    root.appendChild(b);
+  }
+}
+function renderTagLine() {
+  const line = document.getElementById("tagline");
+  line.replaceChildren();
+  const t = TAB_DEFS.find((x) => x.id === state.openCat);
+  if (!t) { line.hidden = true; return; }
+  line.hidden = false;
+  let first = true;
+  for (const cat of t.cats) {
+    const names = orderedNames(cat);
     if (!names.length) continue;
-    const g = el("div", "taggroup");
-    g.style.setProperty("--gc", cat.color);
-    g.appendChild(el("h3", "", cat.label));
+    if (!first) line.appendChild(el("span", "sep"));
+    first = false;
+    if (t.cats.length > 1) line.appendChild(el("span", "lbl", cat === "pref" ? "都道府県" : "区・市"));
     const chips = el("div", "chips");
-    const limit = cat.fold && !state.expandWard ? cat.fold : names.length;
-    names.forEach((n, i) => {
-      if (i < limit || state.sel.has(key(cat.id, n))) chips.appendChild(chip(cat.id, n, { count: tagIndex.get(key(cat.id, n)) }));
-    });
-    if (cat.fold && names.length > cat.fold) {
-      const m = el("button", "chip more", state.expandWard ? "たたむ ▲" : "もっと見る +" + (names.length - cat.fold));
-      m.type = "button";
-      m.addEventListener("click", () => { state.expandWard = !state.expandWard; render(); });
-      chips.appendChild(m);
-    }
-    g.appendChild(chips);
-    root.appendChild(g);
+    for (const n of names) chips.appendChild(chip(cat, n, { count: tagIndex.get(key(cat, n)) }));
+    line.appendChild(chips);
   }
 }
 function renderActive() {
@@ -584,7 +628,8 @@ function render() {
   writeUrl();
   renderControls();
   renderActive();
-  renderTagGroups();
+  renderCatTabs();
+  renderTagLine();
   renderList();
 }
 function bind() {
@@ -592,13 +637,13 @@ function bind() {
   document.getElementById("q").addEventListener("input", (e) => { state.q = e.target.value; writeUrl(); renderActive(); renderList(); });
   document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
   document.getElementById("compact").addEventListener("click", () => { state.compact = !state.compact; render(); });
-  document.getElementById("clear").addEventListener("click", () => { state.sel.clear(); state.q = ""; state.sort = "new"; render(); });
+  document.getElementById("clear").addEventListener("click", () => { state.sel.clear(); state.q = ""; state.sort = "new"; state.openCat = ""; render(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.openCat) { state.openCat = ""; render(); } });
 }
 
 async function main() {
   readUrl();
   bind();
-  if (window.matchMedia("(max-width: 700px)").matches && !state.sel.size) document.getElementById("tagbox").open = false;
   const [cat, aff] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json")]);
   if (aff.status === "fulfilled" && aff.value) affiliate = aff.value;
   if (cat.status !== "fulfilled" || !cat.value || !Array.isArray(cat.value.listings)) {
