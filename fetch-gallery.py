@@ -111,8 +111,73 @@ def pick_rstore(page, url):
     return res
 
 
+def pick_renodept(page, url):
+    """リノベ百貨店: images/sell/<ID>_<n>.jpg（n>=2）。_1 は図面・間取り図なので除く。sell_trim と他物件（_b）は対象外"""
+    og = og_image(page)
+    m = re.search(r"/images/sell/([A-Za-z]?\d+)_\d+\.\w+", og or "")
+    pid = m.group(1) if m else ""
+    if not pid:
+        m = re.search(r"/images/sell(?:_trim)?/([A-Za-z]?\d+)_\d+", page)
+        pid = m.group(1) if m else ""
+    res = []
+    for u in all_urls(page, url):
+        mm = re.search(r"/images/sell/([A-Za-z]?\d+)_(\d+)\.jpe?g$", urlparse(u).path, re.I)
+        if mm and pid and mm.group(1) == pid and int(mm.group(2)) >= 2:
+            res.append(u.split("?")[0])
+    return res
+
+
+def pick_tokyostyle(page, url):
+    """東京スタイルCC: wp-content/uploads/YYYY/MM/<code>-N.jpg。face/（キャラ画像）と -120x120（関連記事）は除く"""
+    res = []
+    for u in all_urls(page, url):
+        path = urlparse(u).path
+        if "/wp-content/uploads/face/" in path or re.search(r"-120x120\.", path):
+            continue
+        if re.search(r"/wp-content/uploads/\d{4}/\d{2}/[^/]+\.jpe?g$", path, re.I):
+            res.append(u.split("?")[0])
+    return res
+
+
+def pick_joy(page, url):
+    """ジョイライフスタイル: wp/images/<code>_*.jpg。150x150 サムネ、間取り図（lmsbp、*_p.jpg）は除く"""
+    res = []
+    for u in all_urls(page, url):
+        path = urlparse(u).path
+        b = os.path.basename(path)
+        if "/wp/images/" not in path or not re.search(r"\.jpe?g$", b, re.I):
+            continue
+        if re.search(r"-150x150\.", b) or "lmsbp" in b.lower() or re.search(r"_p(-\d+x\d+)?\.jpe?g$", b, re.I):
+            continue
+        if not re.search(r"_\w+", b):
+            continue
+        res.append(urljoin(url, u.split("?")[0]).replace("http://", "https://"))
+    return res
+
+
+def pick_tpo(page, url):
+    """TPO: /rentroom/<id>/ の .r-detail-images 内の img だけ"""
+    if "/rentroom/" not in urlparse(url).path:
+        return []
+    i = page.find('class="r-detail-images')
+    if i < 0:
+        return []
+    seg = page[i:]
+    j = seg.find("</ul>")
+    if j > 0:
+        seg = seg[:j]
+    res, seen = [], set()
+    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', seg, re.I):
+        u = urljoin(url, html.unescape(m.group(1)))
+        if re.search(r"\.(jpe?g|png|webp)(\?|$)", u, re.I) and u not in seen:
+            seen.add(u); res.append(u)
+    return res
+
+
 PICKERS = {"goodroom": pick_goodroom, "ガレージ賃貸": pick_garage, "東京R不動産": pick_rtokyo,
-           "REISM": pick_reism, "R-STORE": pick_rstore}
+           "REISM": pick_reism, "R-STORE": pick_rstore,
+           "リノベ百貨店": pick_renodept, "東京スタイルCC": pick_tokyostyle,
+           "ジョイライフスタイル": pick_joy, "TPO": pick_tpo}
 
 
 def norm_key(u):
