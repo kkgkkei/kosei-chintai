@@ -1,0 +1,56 @@
+{
+  "amazon_tag": "sohganizer-22",
+  "amazon": [
+    {
+      "name": "アイリスオーヤマ サーキュレーター 8畳 PCF-MKM15 ブラック",
+      "asin": "B087RJLZMR",
+      "note": "空気を回す"
+    },
+    {
+      "name": "ティファール 電気ケトル ジャスティン・プラス 1.0L ホワイト",
+      "asin": "B06W9K1BFN",
+      "note": "お湯"
+    },
+    {
+      "name": "アイリスオーヤマ 炊飯器 3合 RC-MGA30-B",
+      "asin": "B0BHD7MNC2",
+      "note": "一人暮らしの炊飯"
+    },
+    {
+      "name": "象印 ステンレスマグ 480ml SM-JB48 カーボンブラック",
+      "asin": "B008OBTWM4",
+      "note": "持ち歩く飲み物"
+    },
+    {
+      "name": "アイリスオーヤマ LEDデスクライト PDL-101-W",
+      "asin": "B07KKC7M1Q",
+      "note": "手元のあかり"
+    },
+    {
+      "name": "アイリスオーヤマ コードレスサイクロン掃除機 SCD-130P",
+      "asin": "B08HNDJV19",
+      "note": "床のほこり"
+    },
+    {
+      "name": "山崎実業 tower マグネットキッチンペーパーホルダー ホワイト",
+      "asin": "B085CH1DRV",
+      "note": "キッチン"
+    },
+    {
+      "name": "山崎実業 tower マグネットバスルームラック ホワイト",
+      "asin": "B07FVLRCH6",
+      "note": "洗面まわり"
+    },
+    {
+      "name": "西川 敷布団マットレス シングル 硬め",
+      "asin": "B0DFW2DF8H",
+      "note": "寝具"
+    },
+    {
+      "name": "アイリスプラザ 1級遮光カーテン 幅100×丈210cm",
+      "asin": "B09B9FXPX2",
+      "note": "窓"
+    }
+  ],
+  "rakuten": []
+}
