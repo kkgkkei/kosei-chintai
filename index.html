@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -112,16 +112,28 @@ details.tagbox[open] > summary::after { content: "–"; }
 .list.compact .badge.rent { display: block; left: 0.5rem; bottom: 0.5rem; padding: 0 0.5rem; background: rgba(255,255,255,0.92); color: var(--ink); border-radius: 2px; }
 
 /* ---- affiliate ---- */
-.affiliate { margin-top: 4.5rem; padding-top: 1.4rem; border-top: 1px solid var(--ink); }
-.affiliate h2 { margin: 0 0 0.2rem; font-size: 1.15rem; letter-spacing: 0.08em; }
-.ad-label { margin: 0 0 1.2rem; display: inline-block; font-family: var(--font-latin); font-style: italic; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); }
-.products { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; }
-.products li { border-bottom: 1px solid var(--line); }
-.products a { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.6rem; align-items: baseline; padding: 0.75rem 0.2rem; color: var(--ink); text-decoration: none; }
-.products a:hover .product-name { color: var(--accent); }
-.num { font-family: var(--font-latin); font-size: 1.15rem; color: var(--faint); }
-.product-name { display: block; font-size: 0.88rem; font-weight: 700; line-height: 1.5; }
-.product-note { display: block; margin-top: 0.1rem; font-size: 0.74rem; color: var(--muted); }
+.affiliate { margin-top: 1.8rem; }
+.aff-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--ink); }
+.aff-head h2 { margin: 0; font-size: 1rem; letter-spacing: 0.08em; }
+.aff-head h2 small { margin-left: 0.8rem; font-family: var(--font-latin); font-style: italic; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); }
+.aff-nav { display: flex; gap: 0.4rem; }
+.aff-nav button { width: 2rem; height: 2rem; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; }
+.aff-nav button:hover { border-color: var(--accent); color: var(--accent); }
+.strip { display: flex; gap: 1rem; margin: 0; padding: 1rem 0 0.9rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; -webkit-overflow-scrolling: touch; }
+.strip li { flex: 0 0 9.2rem; scroll-snap-align: start; }
+.prod { display: block; color: var(--ink); text-decoration: none; }
+.pimg { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pimg img { width: 100%; height: 100%; object-fit: contain; padding: 0.5rem; display: block; transition: transform 0.4s ease; }
+.pimg .noimg { font-family: var(--font-latin); font-size: 1.6rem; color: var(--faint); }
+.prod:hover .pimg { border-color: var(--accent); }
+.prod:hover .pimg img { transform: scale(1.04); }
+.pname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.5rem; font-size: 0.76rem; font-weight: 700; line-height: 1.5; }
+.pnote { display: block; margin-top: 0.1rem; font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
+.prod:hover .pname { color: var(--accent); }
+.card.ad .photo { background: #fff; border: 1px solid var(--line); }
+.card.ad .photo img { object-fit: contain; padding: 1.2rem; }
+.card.ad .badge.site { background: transparent; color: var(--muted); font-family: var(--font-latin); font-style: italic; font-size: 0.8rem; letter-spacing: 0.1em; padding-left: 0; }
+.card.ad .caption { font-size: 0.86rem; }
 .colophon { margin: 3.5rem auto 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--faint); }
 .colophon p { margin: 0.1rem 0; }
 
@@ -165,6 +177,8 @@ details.tagbox[open] > summary::after { content: "–"; }
     <p>写真は各物件の元ページに掲載されていた画像です。著作権は各掲載元にあります。</p>
   </div>
 
+  <section id="affiliate" class="affiliate" aria-label="広告" hidden></section>
+
   <main id="main">
     <section class="panel" aria-label="絞り込み">
       <form id="toolbar" class="toolbar" action="" method="get">
@@ -197,7 +211,6 @@ details.tagbox[open] > summary::after { content: "–"; }
     </div>
     <div id="list" class="list" aria-live="polite"><p class="empty">読み込み中です…</p></div>
 
-    <section id="affiliate" class="affiliate" aria-label="広告" hidden></section>
   </main>
 
   <footer class="colophon">
@@ -482,29 +495,77 @@ function renderList() {
   list.replaceChildren();
   if (!shown.length) { list.appendChild(el("p", "empty", "条件に合う物件はありません。タグをはずしてみてね。")); return; }
   const frag = document.createDocumentFragment();
-  shown.forEach((it, i) => frag.appendChild(renderCard(it, i)));
+  let k = 0;
+  shown.forEach((it, i) => {
+    frag.appendChild(renderCard(it, i));
+    if (!state.compact && adProducts.length && (i + 1) % 12 === 0 && i + 1 < shown.length) {
+      frag.appendChild(adCard(adProducts[(k * 5 + 3) % adProducts.length]));
+      k += 1;
+    }
+  });
   list.appendChild(frag);
+}
+let adProducts = [];
+function prodLink(p, cls) {
+  const a = el("a", cls);
+  a.href = p.href; a.target = "_blank"; a.rel = "sponsored noopener noreferrer";
+  return a;
+}
+function prodImage(p, holder, alt) {
+  const src = typeof p.image === "string" && /^affiliate\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(p.image) ? p.image : "";
+  const fallback = () => { holder.replaceChildren(el("span", "noimg", "No." + (p.n || ""))); };
+  if (!src) { fallback(); return; }
+  const img = new Image();
+  img.src = src; img.alt = alt; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 400;
+  img.addEventListener("error", fallback);
+  holder.appendChild(img);
 }
 function renderAffiliate() {
   const root = document.getElementById("affiliate");
   root.replaceChildren();
-  const prods = (Array.isArray(affiliate.amazon) ? affiliate.amazon : []).map((p) => ({ p, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) })).filter((x) => x.href && x.p.name);
-  if (!prods.length) { root.hidden = true; return; }
+  adProducts = (Array.isArray(affiliate.amazon) ? affiliate.amazon : [])
+    .map((p, i) => ({ ...p, n: i + 1, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) }))
+    .filter((p) => p.href && p.name);
+  if (!adProducts.length) { root.hidden = true; return; }
   root.hidden = false;
-  root.appendChild(el("h2", "", "賃貸ぐらしのおすすめアイテム"));
-  root.appendChild(el("p", "ad-label", "広告（アフィリエイト）"));
-  const ul = el("ul", "products");
-  const bgs = ["var(--yellow)", "var(--pink)", "var(--blue)", "var(--green)", "var(--purple)", "var(--orange)"];
-  prods.forEach(({ p, href }, i) => {
-    const li = el("li"), a = el("a");
-    a.href = href; a.target = "_blank"; a.rel = "sponsored noopener noreferrer";
-    const n = el("span", "num", String(i + 1)); n.style.setProperty("--bgc", bgs[i % bgs.length]);
-    const t = el("span");
-    t.appendChild(el("span", "product-name", p.name));
-    if (p.note) t.appendChild(el("span", "product-note", p.note));
-    a.append(n, t); li.appendChild(a); ul.appendChild(li);
-  });
-  root.appendChild(ul);
+  const head = el("div", "aff-head");
+  const h = el("h2", "", "賃貸ぐらしのおすすめアイテム");
+  h.appendChild(el("small", "", "Sponsored — 広告（アフィリエイト）"));
+  const nav = el("div", "aff-nav");
+  const strip = el("ul", "strip");
+  strip.setAttribute("aria-label", "おすすめアイテム（横にスクロール）");
+  for (const [label, dir] of [["‹", -1], ["›", 1]]) {
+    const b = el("button", "", label);
+    b.type = "button"; b.setAttribute("aria-label", dir < 0 ? "前へ" : "次へ");
+    b.addEventListener("click", () => strip.scrollBy({ left: dir * Math.max(240, strip.clientWidth * 0.8), behavior: "smooth" }));
+    nav.appendChild(b);
+  }
+  head.append(h, nav);
+  for (const p of adProducts) {
+    const li = el("li"), a = prodLink(p, "prod");
+    const box = el("span", "pimg");
+    prodImage(p, box, p.name);
+    a.appendChild(box);
+    a.appendChild(el("span", "pname", p.name));
+    if (p.note) a.appendChild(el("span", "pnote", p.note));
+    li.appendChild(a); strip.appendChild(li);
+  }
+  root.append(head, strip);
+}
+function adCard(p) {
+  const card = el("article", "card ad");
+  const ph = prodLink(p, "photo");
+  ph.setAttribute("aria-label", p.name + "（広告）");
+  prodImage(p, ph, p.name);
+  ph.appendChild(el("span", "badge site", "Sponsored"));
+  card.appendChild(ph);
+  const body = el("div", "body");
+  body.appendChild(el("p", "caption", p.name));
+  if (p.note) body.appendChild(el("p", "meta", p.note + " ・ 広告"));
+  const a = prodLink(p, "out"); a.textContent = "Amazonで見る →";
+  body.appendChild(a);
+  card.appendChild(body);
+  return card;
 }
 function renderStats() {
   const s = document.getElementById("stats");
@@ -557,8 +618,8 @@ async function main() {
   const stamp = md(catalog.checked_at);
   if (stamp) document.getElementById("asof").textContent = stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
   renderStats();
-  render();
   renderAffiliate();
+  render();
 }
 main();
 </script>
