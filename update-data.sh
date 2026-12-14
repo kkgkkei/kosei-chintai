@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# 毎日のルーティン用: 最新の catalog.json と写真を取り込み、変更があれば commit して push する。
+# 毎日のルーティン用: 最新の catalog.json と写真を取り込み、新しい物件の追加写真を集め、変更があれば commit して push する。
 # 使い方: ./update-data.sh [コミットメッセージ]
 set -euo pipefail
 cd "$(dirname "$0")"
 
 ./sync-data.sh
 
-git add -A data photos
+# 新しい物件だけ、元ページから追加写真（最大5枚）を集める。失敗しても更新は続ける。
+if [ -f fetch-gallery.py ]; then
+  python3 fetch-gallery.py || echo "写真集めでエラーがありました（データ更新は続けます）" >&2
+fi
+
+git add -A data photos gallery
 if git diff --cached --quiet; then
   echo "データの変更はありません。"
   exit 0

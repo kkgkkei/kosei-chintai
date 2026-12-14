@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-tags="compact-2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-tags="compact-2026" data-carousel="2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,7 +107,23 @@ details.tagbox[open] > summary::after { content: "–"; }
 .card { display: flex; flex-direction: column; background: transparent; min-width: 0; }
 .photo { position: relative; display: block; aspect-ratio: 4 / 3; background: #eeece8; border-radius: var(--radius); overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease, filter 0.3s; }
-.photo:hover img { transform: scale(1.035); }
+.carousel { position: relative; aspect-ratio: 4 / 3; background: #eeece8; border-radius: var(--radius); overflow: hidden; }
+.slides { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: block; background: #eeece8; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cnav { position: absolute; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.cnav.prev { left: 0.5rem; } .cnav.next { right: 0.5rem; }
+.carousel:hover .cnav { opacity: 1; }
+.cnav[disabled] { opacity: 0 !important; pointer-events: none; }
+.cnav:focus-visible { opacity: 1; outline: 2px solid var(--accent); }
+@media (hover: none) { .cnav { display: none; } }
+.ccount { position: absolute; right: 0.6rem; bottom: 0.6rem; padding: 0 0.5rem; border-radius: 2px; background: rgba(29,29,31,0.62); color: #fff; font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.08em; pointer-events: none; }
+.cdots { position: absolute; left: 0; right: 0; bottom: 0.55rem; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+.cdots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.6); box-shadow: 0 0 1px rgba(0,0,0,0.4); }
+.cdots i.on { background: #fff; width: 14px; border-radius: 3px; }
+.list.compact .cdots, .list.compact .cnav { display: none; }
+.list.compact .ccount { right: 0.4rem; bottom: 0.4rem; font-size: 0.72rem; }
 .badge { position: absolute; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; }
 .badge.site { left: 0.6rem; top: 0.6rem; padding: 0.05rem 0.55rem; background: rgba(255,255,255,0.92); color: var(--ink); border-radius: 2px; }
 .badge.new { right: 0.6rem; top: 0.6rem; padding: 0.05rem 0.5rem; background: var(--accent); color: #fff; border-radius: 2px; font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.14em; }
@@ -191,7 +207,7 @@ details.tagbox[open] > summary::after { content: "–"; }
 <div class="wrap">
   <header class="hero">
     <p class="kicker">Tokyo Unique Rentals — Photo Archive</p>
-    <h1 class="logo">個性派賃貸<small>pop</small></h1>
+    <h1 class="logo">個性派賃貸</h1>
     <p class="lede">東京R不動産・R-STORE・ガレージ賃貸・goodroom・REISM の物件を、写真でまるごと一覧。タグで好みの部屋をさがせます。</p>
     <div class="stats" id="stats" aria-live="polite"></div>
   </header>
@@ -348,6 +364,7 @@ let items = []; // { raw, idx, tags:[{cat,name}], keys:Set("cat:name") }
 let tagIndex = new Map(); // "cat:name" -> count
 let affiliate = { amazon: [] };
 let catalog = { listings: [] };
+let gallery = {};
 const key = (cat, name) => cat + ":" + name;
 
 const yen = (n) => n.toLocaleString("ja-JP");
@@ -496,25 +513,72 @@ function renderActive() {
   }
   if (state.q) { const q = el("span", "chip cat-site", "「" + state.q + "」"); q.setAttribute("aria-pressed", "true"); row.appendChild(q); }
 }
+function photoList(r) {
+  const out = [];
+  const first = photoPath(r);
+  if (first) out.push(first);
+  const g = gallery[r.url];
+  if (g && Array.isArray(g.images)) for (const p of g.images) if (typeof p === "string" && /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i.test(p) && !out.includes(p)) out.push(p);
+  return out.slice(0, 5);
+}
+function renderCarousel(it, href, text) {
+  const r = it.raw;
+  const wrap = el("div", "carousel photo");
+  const slides = el("div", "slides");
+  const srcs = photoList(r);
+  if (!srcs.length) {
+    const s0 = el(href ? "a" : "div", "slide");
+    if (href) { s0.href = href; s0.target = "_blank"; s0.rel = "noopener noreferrer"; }
+    s0.appendChild(el("span", "nophoto", "写真なし"));
+    slides.appendChild(s0);
+  }
+  srcs.forEach((src, n) => {
+    const s1 = el(href ? "a" : "div", "slide");
+    if (href) { s1.href = href; s1.target = "_blank"; s1.rel = "noopener noreferrer"; s1.setAttribute("aria-label", (r.title || "物件") + "の写真 " + (n + 1) + "/" + srcs.length + "（元ページを開く）"); }
+    s1.draggable = false;
+    const img = new Image();
+    img.alt = n === 0 ? text : (r.title || "物件") + "の写真" + (n + 1);
+    img.loading = "lazy"; img.decoding = "async"; img.width = 480; img.height = 360; img.draggable = false;
+    img.src = src;
+    img.addEventListener("error", () => { img.remove(); s1.appendChild(el("span", "nophoto", "写真なし")); });
+    s1.appendChild(img);
+    slides.appendChild(s1);
+  });
+  wrap.appendChild(slides);
+  if (r.site) wrap.appendChild(el("span", "badge site", r.site));
+  if (it.keys.has(key("new", "新着（直近3日）"))) wrap.appendChild(el("span", "badge new", "NEW"));
+  const rb = rentBadge(r);
+  if (rb) wrap.appendChild(el("span", "badge rent", rb));
+  if (srcs.length > 1) {
+    const count = el("span", "ccount", "1 / " + srcs.length);
+    const dots = el("span", "cdots");
+    for (let n = 0; n < srcs.length; n++) dots.appendChild(el("i", n === 0 ? "on" : ""));
+    const prev = el("button", "cnav prev", "‹"), next = el("button", "cnav next", "›");
+    prev.type = next.type = "button"; prev.setAttribute("aria-label", "前の写真"); next.setAttribute("aria-label", "次の写真");
+    let cur = 0;
+    const update = () => {
+      const w = slides.clientWidth || 1;
+      const k = Math.max(0, Math.min(srcs.length - 1, Math.round(slides.scrollLeft / w)));
+      if (k === cur && count.dataset.init) return;
+      cur = k; count.dataset.init = "1";
+      count.textContent = (k + 1) + " / " + srcs.length;
+      [...dots.children].forEach((d, n) => d.classList.toggle("on", n === k));
+      prev.disabled = k === 0; next.disabled = k === srcs.length - 1;
+    };
+    let raf = 0;
+    slides.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    const go = (d) => slides.scrollTo({ left: (cur + d) * slides.clientWidth, behavior: "smooth" });
+    prev.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go(-1); });
+    next.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go(1); });
+    prev.disabled = true;
+    wrap.append(prev, next, count, dots);
+  }
+  return wrap;
+}
 function renderCard(it, i) {
   const r = it.raw, href = safeUrl(r.url), text = caption(r);
   const card = el("article", "card");
-  const ph = el(href ? "a" : "div", "photo");
-  ph.style.setProperty("--ph", CHIP_COLORS[i % CHIP_COLORS.length]);
-  if (href) { ph.href = href; ph.target = "_blank"; ph.rel = "noopener noreferrer"; ph.setAttribute("aria-label", (r.title || "物件") + "の元ページを見る"); }
-  const src = photoPath(r);
-  const noPhoto = () => ph.appendChild(el("span", "nophoto", "写真なし"));
-  if (src) {
-    const img = new Image();
-    img.src = src; img.alt = text; img.loading = "lazy"; img.decoding = "async"; img.width = 480; img.height = 360;
-    img.addEventListener("error", () => { img.remove(); noPhoto(); });
-    ph.appendChild(img);
-  } else noPhoto();
-  if (r.site) ph.appendChild(el("span", "badge site", r.site));
-  if (it.keys.has(key("new", "新着（直近3日）"))) ph.appendChild(el("span", "badge new", "NEW"));
-  const rb = rentBadge(r);
-  if (rb) ph.appendChild(el("span", "badge rent", rb));
-  card.appendChild(ph);
+  card.appendChild(renderCarousel(it, href, text));
 
   const body = el("div", "body");
   body.appendChild(el("p", "caption", text));
@@ -644,8 +708,9 @@ function bind() {
 async function main() {
   readUrl();
   bind();
-  const [cat, aff] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json")]);
+  const [cat, aff, gal] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json"), loadJson("data/gallery.json")]);
   if (aff.status === "fulfilled" && aff.value) affiliate = aff.value;
+  if (gal.status === "fulfilled" && gal.value && typeof gal.value === "object") gallery = gal.value;
   if (cat.status !== "fulfilled" || !cat.value || !Array.isArray(cat.value.listings)) {
     const l = document.getElementById("list"); l.replaceChildren(el("p", "empty", "物件データを読み込めませんでした。時間をおいて再読み込みしてください。"));
     renderAffiliate();
