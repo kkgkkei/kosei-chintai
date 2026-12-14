@@ -44,7 +44,7 @@ a { color: var(--ink); }
 .stat { white-space: nowrap; }
 .stat b { font-weight: 600; font-size: 1.9rem; color: var(--ink); margin-right: 0.2em; line-height: 1; }
 
-.notice { margin: 1.2rem 0 0; padding: 0; color: var(--faint); font-size: 0.74rem; line-height: 1.7; }
+.notice { margin: 0 0 0.6rem; padding: 0; color: var(--faint); font-size: 0.74rem; line-height: 1.7; }
 .notice p { margin: 0; display: inline; }
 .notice p + p::before { content: "　/　"; }
 
@@ -95,6 +95,8 @@ details.tagbox[open] > summary::after { content: "–"; }
 .tagline .chips { flex-wrap: nowrap; }
 .tagline .lbl { flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
 .tagline .sep { flex: 0 0 auto; width: 1px; height: 1.1rem; background: var(--line-strong); }
+.strip, .slides, .cattabs, .tagline { overscroll-behavior-x: contain; }
+.slides { touch-action: pan-x pan-y; }
 .panel { padding-top: 1rem; }
 .active-row:empty { display: none; }
 
@@ -149,7 +151,7 @@ details.tagbox[open] > summary::after { content: "–"; }
 .affiliate { margin-top: 1.8rem; }
 .aff-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--ink); }
 .aff-head h2 { margin: 0; font-size: 1rem; letter-spacing: 0.08em; }
-.aff-head h2 small { margin-left: 0.8rem; font-family: var(--font-latin); font-style: italic; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); }
+.aff-head h2 small { display: inline-block; white-space: nowrap; margin-left: 0.8rem; font-family: var(--font-latin); font-style: italic; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.1em; color: var(--muted); }
 .aff-nav { display: flex; gap: 0.4rem; }
 .aff-nav button { width: 2rem; height: 2rem; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; }
 .aff-nav button:hover { border-color: var(--accent); color: var(--accent); }
@@ -168,10 +170,15 @@ details.tagbox[open] > summary::after { content: "–"; }
 .card.ad .photo img { object-fit: contain; padding: 1.2rem; }
 .card.ad .badge.site { background: transparent; color: var(--muted); font-family: var(--font-latin); font-style: italic; font-size: 0.8rem; letter-spacing: 0.1em; padding-left: 0; }
 .card.ad .caption { font-size: 0.86rem; }
+.more-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 3rem 0 0; }
+.more-wrap[hidden] { display: none; }
+.more-wrap .btn-pop { min-width: 12rem; }
+.more-info { margin: 0; font-family: var(--font-latin); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); }
 .colophon { margin: 3.5rem auto 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--faint); }
 .colophon p { margin: 0.1rem 0; }
 
 @media (max-width: 699px) {
+  .wrap { width: calc(100% - 2rem); }
   .toolbar { grid-template-columns: 1fr auto; gap: 0.6rem; }
   .toolbar .field:first-child { grid-column: 1 / -1; }
   .active-row { margin-left: 0; }
@@ -184,6 +191,29 @@ details.tagbox[open] > summary::after { content: "–"; }
   .stats { grid-column: 1; grid-row: auto; }
   .stats { justify-content: flex-start; gap: 0 1.1rem; margin-top: 0.4rem; }
   .stat b { font-size: 1.5rem; }
+
+  /* 並び順とボタンを縦に並べて、選択肢の文字が切れないようにする */
+  .toolbar { grid-template-columns: 1fr; gap: 0.8rem; }
+  .row-btns { justify-content: flex-start; }
+  .field select { padding-right: 1.6rem; }
+
+  .kicker { font-size: 0.92rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .lede { font-size: 0.82rem; line-height: 1.65; }
+  .affiliate { margin-top: 1.3rem; }
+  .aff-head h2 { font-size: 0.95rem; }
+  .aff-head h2 small { margin-left: 0.5rem; font-size: 0.78rem; }
+  .strip { gap: 0.75rem; }
+  .strip li { flex-basis: 7.8rem; }
+  .panel { margin-top: 1.5rem; }
+  .result-head { margin-top: 2.2rem; }
+
+  /* タグの種類ボタン・開いたタグは1行の横スクロールのまま、右端をフェードさせて続きがあることを示す */
+  .cattabs, .tagline { flex: 1 1 auto; min-width: 0; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.6rem), transparent); padding-right: 1.2rem; }
+  .tagline { scrollbar-width: none; }
+  .tagline::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 374px) {
+  .kicker { font-size: 0.84rem; letter-spacing: 0.05em; }
 }
 @media (min-width: 560px) {
   .list { grid-template-columns: repeat(2, 1fr); }
@@ -211,12 +241,6 @@ details.tagbox[open] > summary::after { content: "–"; }
     <p class="lede">東京R不動産・R-STORE・ガレージ賃貸・goodroom・REISM・リノベ百貨店・東京スタイルCC・ジョイライフスタイル・TPO の物件を、写真でまるごと一覧。タグで好みの部屋をさがせます。</p>
     <div class="stats" id="stats" aria-live="polite"></div>
   </header>
-
-  <div class="notice" role="note">
-    <p>当サイトはアフィリエイト広告を利用しています。リンク先での購入により、運営者が報酬を受け取ることがあります。</p>
-    <p id="asof">元ページを確認し、掲載中のものだけを載せています。家賃・空室・条件の最新は、各元ページで確認してください。</p>
-    <p>写真は各物件の元ページに掲載されていた画像です。著作権は各掲載元にあります。</p>
-  </div>
 
   <section id="affiliate" class="affiliate" aria-label="広告" hidden></section>
 
@@ -252,12 +276,17 @@ details.tagbox[open] > summary::after { content: "–"; }
       <p><b id="count">0</b> 件</p>
     </div>
     <div id="list" class="list" aria-live="polite"><p class="empty">読み込み中です…</p></div>
+  <div id="more" class="more-wrap" hidden><button type="button" id="moreBtn" class="btn-pop">もっと見る</button><p id="moreInfo" class="more-info"></p></div>
 
   </main>
 
   <footer class="colophon">
+    <div class="notice" role="note">
+      <p>当サイトはアフィリエイト広告を利用しています。リンク先での購入により、運営者が報酬を受け取ることがあります。</p>
+      <p id="asof">元ページを確認し、掲載中のものだけを載せています。家賃・空室・条件の最新は、各元ページで確認してください。</p>
+      <p>写真は各物件の元ページに掲載されていた画像です。著作権は各掲載元にあります。</p>
+    </div>
     <p>個性派賃貸。個人や会社の名前は入れていません。</p>
-    <p>当サイトはアフィリエイト広告を利用しています。掲載は各サイト掲載時点の情報です。</p>
   </footer>
   <noscript>このページは JavaScript で一覧を表示します。</noscript>
 </div>
@@ -539,7 +568,7 @@ function renderCarousel(it, href, text) {
     const img = new Image();
     img.alt = n === 0 ? text : (r.title || "物件") + "の写真" + (n + 1);
     img.loading = "lazy"; img.decoding = "async"; img.width = 480; img.height = 360; img.draggable = false;
-    img.src = src;
+    if (n === 0) img.src = src; else img.dataset.src = src;
     img.addEventListener("error", () => { img.remove(); s1.appendChild(el("span", "nophoto", "写真なし")); });
     s1.appendChild(img);
     slides.appendChild(s1);
@@ -566,8 +595,24 @@ function renderCarousel(it, href, text) {
       prev.disabled = k === 0; next.disabled = k === srcs.length - 1;
     };
     let raf = 0;
-    slides.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-    const go = (d) => slides.scrollTo({ left: (cur + d) * slides.clientWidth, behavior: "smooth" });
+    slides.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); loadNear(); }); }, { passive: true });
+    // スワイプし始めたら、今の写真と前後の写真だけ読み込む（最初は1枚目だけ）
+    const arm = () => { loadNear(true); };
+    slides.addEventListener("touchstart", arm, { passive: true, once: true });
+    slides.addEventListener("pointerdown", arm, { passive: true, once: true });
+    slides.addEventListener("wheel", arm, { passive: true, once: true });
+    function loadNear(withNext) {
+      const w = slides.clientWidth || 1;
+      const k = Math.round(slides.scrollLeft / w);
+      const idx = [k - 1, k, k + 1];
+      if (withNext) idx.push(k + 2);
+      for (const n of idx) {
+        const sl = slides.children[n];
+        const im = sl && sl.querySelector("img[data-src]");
+        if (im) { im.src = im.dataset.src; delete im.dataset.src; }
+      }
+    }
+    const go = (d) => { loadNear(true); slides.scrollTo({ left: (cur + d) * slides.clientWidth, behavior: "smooth" }); };
     prev.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go(-1); });
     next.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); go(1); });
     prev.disabled = true;
@@ -594,24 +639,50 @@ function renderCard(it, i) {
   card.appendChild(body);
   return card;
 }
+/* スマホのメモリ対策：カードは一度に PAGE 件ずつ表示し、下までスクロールすると続きを足す */
+const PAGE = 24;
+let pageShown = [], pagePos = 0, pageAdK = 0, moreObserver = null;
+function appendPage() {
+  const list = document.getElementById("list");
+  const frag = document.createDocumentFragment();
+  const end = Math.min(pageShown.length, pagePos + PAGE);
+  for (let i = pagePos; i < end; i++) {
+    frag.appendChild(renderCard(pageShown[i], i));
+    if (!state.compact && adProducts.length && (i + 1) % 12 === 0 && i + 1 < pageShown.length) {
+      frag.appendChild(adCard(adProducts[(pageAdK * 5 + 3) % adProducts.length]));
+      pageAdK += 1;
+    }
+  }
+  pagePos = end;
+  list.appendChild(frag);
+  updateMore();
+}
+function updateMore() {
+  const more = document.getElementById("more");
+  const left = pageShown.length - pagePos;
+  more.hidden = left <= 0;
+  document.getElementById("moreInfo").textContent = left > 0 ? pagePos + " / " + pageShown.length + " 件を表示中" : "";
+}
 function renderList() {
-  const shown = sorted(items.filter(matches));
-  document.getElementById("count").textContent = String(shown.length);
+  pageShown = sorted(items.filter(matches));
+  document.getElementById("count").textContent = String(pageShown.length);
   document.getElementById("heading").textContent = state.sel.size || state.q ? "さがした物件" : "ぜんぶの物件";
   const list = document.getElementById("list");
   list.classList.toggle("compact", state.compact);
   list.replaceChildren();
-  if (!shown.length) { list.appendChild(el("p", "empty", "条件に合う物件はありません。タグをはずしてみてね。")); return; }
-  const frag = document.createDocumentFragment();
-  let k = 0;
-  shown.forEach((it, i) => {
-    frag.appendChild(renderCard(it, i));
-    if (!state.compact && adProducts.length && (i + 1) % 12 === 0 && i + 1 < shown.length) {
-      frag.appendChild(adCard(adProducts[(k * 5 + 3) % adProducts.length]));
-      k += 1;
-    }
-  });
-  list.appendChild(frag);
+  pagePos = 0; pageAdK = 0;
+  if (!pageShown.length) { list.appendChild(el("p", "empty", "条件に合う物件はありません。タグをはずしてみてね。")); updateMore(); return; }
+  appendPage();
+}
+function setupMore() {
+  const more = document.getElementById("more");
+  document.getElementById("moreBtn").addEventListener("click", () => { if (pagePos < pageShown.length) appendPage(); });
+  if ("IntersectionObserver" in window) {
+    moreObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting) && !more.hidden && pagePos < pageShown.length) appendPage();
+    }, { rootMargin: "600px 0px" });
+    moreObserver.observe(more);
+  }
 }
 let adProducts = [];
 function prodLink(p, cls) {
@@ -619,18 +690,32 @@ function prodLink(p, cls) {
   a.href = p.href; a.target = "_blank"; a.rel = "sponsored noopener noreferrer";
   return a;
 }
+const deferredAff = [];
+let affObserver = null;
+function watchDeferredAff(strip) {
+  if (affObserver) affObserver.disconnect();
+  const load = (im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+  if (!("IntersectionObserver" in window)) { deferredAff.forEach(load); return; }
+  affObserver = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { load(e.target); affObserver.unobserve(e.target); }
+  }, { root: strip, rootMargin: "0px 300px" });
+  deferredAff.forEach((im) => affObserver.observe(im));
+}
 function prodImage(p, holder, alt) {
   const src = typeof p.image === "string" && /^affiliate\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(p.image) ? p.image : "";
   const fallback = () => { holder.replaceChildren(el("span", "noimg", "No." + (p.n || ""))); };
   if (!src) { fallback(); return; }
   const img = new Image();
-  img.src = src; img.alt = alt; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 400;
+  img.alt = alt; img.loading = "lazy"; img.decoding = "async"; img.width = 400; img.height = 400;
+  if (holder.dataset.defer === "1") { img.dataset.src = src; deferredAff.push(img); }
+  else img.src = src;
   img.addEventListener("error", fallback);
   holder.appendChild(img);
 }
 function renderAffiliate() {
   const root = document.getElementById("affiliate");
   root.replaceChildren();
+  deferredAff.length = 0;
   adProducts = (Array.isArray(affiliate.amazon) ? affiliate.amazon : [])
     .map((p, i) => ({ ...p, n: i + 1, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) }))
     .filter((p) => p.href && p.name);
@@ -638,7 +723,7 @@ function renderAffiliate() {
   root.hidden = false;
   const head = el("div", "aff-head");
   const h = el("h2", "", "賃貸ぐらしのおすすめアイテム");
-  h.appendChild(el("small", "", "Sponsored — 広告（アフィリエイト）"));
+  h.appendChild(el("small", "", "広告"));
   const nav = el("div", "aff-nav");
   const strip = el("ul", "strip");
   strip.setAttribute("aria-label", "おすすめアイテム（横にスクロール）");
@@ -652,6 +737,7 @@ function renderAffiliate() {
   for (const p of adProducts) {
     const li = el("li"), a = prodLink(p, "prod");
     const box = el("span", "pimg");
+    if (strip.children.length >= 4) box.dataset.defer = "1";
     prodImage(p, box, p.name);
     a.appendChild(box);
     a.appendChild(el("span", "pname", p.name));
@@ -659,6 +745,7 @@ function renderAffiliate() {
     li.appendChild(a); strip.appendChild(li);
   }
   root.append(head, strip);
+  watchDeferredAff(strip);
 }
 function adCard(p) {
   const card = el("article", "card ad");
@@ -727,6 +814,7 @@ async function main() {
   for (const it of items) for (const k of it.keys) tagIndex.set(k, (tagIndex.get(k) || 0) + 1);
   const stamp = md(catalog.checked_at);
   if (stamp) document.getElementById("asof").textContent = stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
+  setupMore();
   renderStats();
   renderAffiliate();
   render();
