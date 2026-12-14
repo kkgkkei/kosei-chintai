@@ -1,1101 +1,593 @@
 <!DOCTYPE html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>個性派賃貸の新着まとめ</title>
-    <meta
-      name="description"
-      content="東京の個性派賃貸の新着を、写真つきで日付・エリア・家賃・掲載サイトから見られるまとめです。掲載は各サイトの時点の情報です。"
-    />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23b6402c%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M8%2014%20L16%207%20L24%2014%20V24%20H8%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23f6f1e6%22%20stroke-width%3D%222%22%2F%3E%0A%3C%2Fsvg%3E" />
-    <style>
+<html lang="ja" data-design="pop-2026">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>個性派賃貸ぽっぷ｜写真でみる東京の個性派賃貸まとめ</title>
+<meta name="description" content="東京の個性派賃貸を写真つきでまとめて一覧。エリア・家賃・広さ・こだわりタグで絞り込めます。掲載は各サイト掲載時点の情報です。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5fa2'/%3E%3Cpath d='M7 15 16 7l9 8v10H7z' fill='%23ffd84d' stroke='%232b2250' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
 :root {
-  --paper: #f3ecdf;
-  --card: #fffaf2;
-  --ink: #241c16;
-  --muted: #5e5348;
-  --line: #e0d3c0;
-  --stamp: #b6402c;
-  --stamp-ink: #fff8f2;
-  --shadow: 0 1px 0 rgba(36, 28, 22, 0.06);
+  --ink: #2b2250;
+  --muted: #6b6490;
+  --bg: #fff6e0;
+  --card: #ffffff;
+  --pink: #ff5fa2;
+  --yellow: #ffd84d;
+  --blue: #3ec1f3;
+  --green: #4fd69c;
+  --purple: #9b7bff;
+  --orange: #ff9a4d;
+  --teal: #2fc6c0;
+  --pink-l: #ffe0ee;
+  --yellow-l: #fff1b8;
+  --blue-l: #d8f2fd;
+  --green-l: #d5f6e8;
+  --purple-l: #e8e0ff;
+  --orange-l: #ffe4cf;
+  --teal-l: #d3f4f2;
+  --radius: 22px;
+  --border: 3px solid var(--ink);
+  --pop: 4px 4px 0 var(--ink);
+  --font-body: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Kosugi Maru", "Yu Gothic", sans-serif;
+  --font-head: "Mochiy Pop One", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
   color-scheme: light;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(36, 28, 22, 0.04) 1px, transparent 0) 0 0 / 14px 14px,
-    var(--paper);
   color: var(--ink);
-  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-family: var(--font-body);
+  font-weight: 500;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255, 95, 162, 0.16) 3px, transparent 4px) 0 0 / 36px 36px,
+    radial-gradient(circle at 30px 30px, rgba(62, 193, 243, 0.16) 3px, transparent 4px) 0 0 / 36px 36px,
+    var(--bg);
 }
+h1, h2, h3, .logo, .btn-pop { font-family: var(--font-head); font-weight: 400; }
+a { color: var(--pink); }
+.wrap { width: min(1280px, calc(100% - 1.5rem)); margin-inline: auto; }
 
-h1,
-h2,
-h3,
-.kicker,
-.stamp {
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
+/* ---- header ---- */
+.hero { position: relative; overflow: hidden; margin: 0.9rem auto 0; padding: 1.4rem 1.2rem 1.3rem; background: var(--yellow); border: var(--border); border-radius: 32px; box-shadow: var(--pop); }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; border: var(--border); z-index: 0; }
+.hero::before { width: 140px; height: 140px; right: -34px; top: -44px; background: var(--pink); }
+.hero::after { width: 90px; height: 90px; right: 90px; bottom: -48px; background: var(--blue); }
+.hero > * { position: relative; z-index: 1; }
+.kicker { display: inline-block; margin: 0 0 0.4rem; padding: 0.15rem 0.8rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 900; font-size: 0.85rem; transform: rotate(-2deg); }
+.logo { margin: 0; font-size: clamp(1.9rem, 6.2vw, 3.3rem); line-height: 1.15; letter-spacing: 0.02em; }
+.logo span:nth-child(1) { color: var(--pink); } .logo span:nth-child(2) { color: var(--purple); } .logo span:nth-child(3) { color: #1fa7de; } .logo span:nth-child(4) { color: #e8731a; }
+.logo span { -webkit-text-stroke: 0; text-shadow: 2px 2px 0 #fff; }
+.lede { margin: 0.5rem 0 0; max-width: 40rem; font-weight: 700; }
+.stats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.stat { padding: 0.15rem 0.8rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 900; font-size: 0.9rem; }
+.stat b { font-family: var(--font-head); font-weight: 400; font-size: 1.15rem; color: var(--pink); }
 
-a {
-  color: var(--stamp);
-}
+.notice { margin: 0.9rem auto 0; padding: 0.55rem 1rem; background: var(--blue-l); border: 2.5px dashed var(--ink); border-radius: 16px; font-size: 0.82rem; }
+.notice p { margin: 0.1rem 0; }
 
-a:hover {
-  text-decoration-thickness: 2px;
-}
+/* ---- controls ---- */
+.panel { margin-top: 1rem; padding: 0.9rem 1rem 1rem; background: #fff; border: var(--border); border-radius: var(--radius); box-shadow: var(--pop); }
+.toolbar { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+.field { display: grid; gap: 0.15rem; font-size: 0.78rem; font-weight: 900; color: var(--muted); }
+.field input, .field select { width: 100%; min-height: 2.8rem; padding: 0.35rem 0.9rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--yellow-l); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 700; }
+.field input:focus, .field select:focus { outline: 3px solid var(--pink); outline-offset: 2px; }
+.row-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: end; }
+.btn-pop { min-height: 2.8rem; padding: 0.3rem 1.1rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--green-l); color: var(--ink); font-size: 0.9rem; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.btn-pop[aria-pressed="true"] { background: var(--green); }
+.btn-pop:active { transform: translate(2px, 2px); box-shadow: none; }
+.btn-pop.clear { background: var(--pink-l); }
 
-.mast,
-.notice,
-.layout,
-.colophon {
-  width: min(1240px, calc(100% - 2rem));
-  margin-inline: auto;
-}
+details.tagbox { margin-top: 0.8rem; }
+details.tagbox > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 1rem; background: var(--pink); color: #fff; border: 2.5px solid var(--ink); border-radius: 999px; font-family: var(--font-head); font-size: 0.95rem; box-shadow: 2px 2px 0 var(--ink); text-shadow: 1px 1px 0 var(--ink); }
+details.tagbox > summary::-webkit-details-marker { display: none; }
+details.tagbox > summary::after { content: "▼"; font-size: 0.65rem; transition: transform 0.2s; }
+details.tagbox[open] > summary::after { transform: rotate(180deg); }
+.taggroup { margin-top: 0.8rem; }
+@media (min-width: 760px) { .taggroup { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.6rem; align-items: start; margin-top: 0.55rem; } .taggroup h3 { margin: 0.35rem 0 0; } }
+.taggroup h3 { margin: 0 0 0.3rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; }
+.taggroup h3::before { content: ""; width: 0.9rem; height: 0.9rem; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--gc, var(--pink)); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { --c: var(--pink); --cl: var(--pink-l); display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.18rem 0.75rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--cl); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.88rem; line-height: 1.5; cursor: pointer; min-height: 2.1rem; }
+.chip small { font-size: 0.72rem; font-weight: 900; opacity: 0.7; }
+.chip:hover { transform: translateY(-2px) rotate(-1deg); }
+.chip[aria-pressed="true"] { background: var(--c); color: #fff; text-shadow: 1px 1px 0 rgba(43, 34, 80, 0.55); box-shadow: 2px 2px 0 var(--ink); }
+.chip:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cat-pref, .cat-ward { --c: var(--blue); --cl: var(--blue-l); }
+.cat-rent { --c: var(--orange); --cl: var(--orange-l); }
+.cat-size { --c: var(--green); --cl: var(--green-l); }
+.cat-layout { --c: var(--teal); --cl: var(--teal-l); }
+.cat-feat { --c: var(--pink); --cl: var(--pink-l); }
+.cat-site { --c: var(--purple); --cl: var(--purple-l); }
+.cat-new { --c: var(--yellow); --cl: var(--yellow-l); }
+.cat-new[aria-pressed="true"] { color: var(--ink); text-shadow: none; }
+.more { background: #fff; border-style: dashed; }
+.active-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.8rem; }
+.active-row:empty { display: none; }
 
-.mast {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 1.75rem 0 1rem;
-}
+/* ---- list ---- */
+.result-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 1.3rem 0 0.7rem; }
+.result-head h2 { margin: 0; font-size: 1.5rem; }
+.result-head h2 span { background: linear-gradient(transparent 60%, var(--yellow) 60%); }
+.result-head p { margin: 0; font-weight: 900; }
+.result-head b { font-family: var(--font-head); font-weight: 400; font-size: 1.5rem; color: var(--pink); }
+.list { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+.card { display: flex; flex-direction: column; background: var(--card); border: var(--border); border-radius: var(--radius); box-shadow: var(--pop); overflow: hidden; transition: transform 0.15s; }
+.card:hover { transform: translateY(-3px) rotate(-0.4deg); }
+.photo { position: relative; display: block; aspect-ratio: 4 / 3; background: var(--ph, var(--blue-l)); border-bottom: var(--border); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.photo:hover img { transform: scale(1.05); }
+.badge { position: absolute; padding: 0.05rem 0.7rem; border: 2.5px solid var(--ink); border-radius: 999px; font-weight: 900; font-size: 0.78rem; background: #fff; }
+.badge.site { left: 0.55rem; top: 0.55rem; background: var(--purple-l); }
+.badge.new { right: 0.55rem; top: 0.55rem; background: var(--yellow); transform: rotate(4deg); font-family: var(--font-head); font-weight: 400; }
+.badge.rent { left: 0.55rem; bottom: 0.55rem; background: var(--pink); color: #fff; text-shadow: 1px 1px 0 var(--ink); font-family: var(--font-head); font-weight: 400; font-size: 1rem; padding: 0.05rem 0.8rem; }
+.nophoto { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-head); color: var(--muted); letter-spacing: 0.1em; }
+.body { display: flex; flex-direction: column; gap: 0.3rem; padding: 0.75rem 0.95rem 0.95rem; flex: 1 1 auto; }
+.caption { margin: 0; font-weight: 900; font-size: 0.95rem; line-height: 1.5; }
+.card h3 { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.card h3 a { color: var(--ink); text-decoration: none; background: linear-gradient(transparent 62%, var(--yellow-l) 62%); }
+.card h3 a:hover { background: linear-gradient(transparent 62%, var(--yellow) 62%); }
+.meta { margin: 0; color: var(--muted); font-size: 0.76rem; font-weight: 700; }
+.card .chips { gap: 0.3rem; margin-top: 0.15rem; }
+.card .chip { min-height: 0; padding: 0 0.55rem; font-size: 0.75rem; box-shadow: none; }
+.out { margin-top: auto; padding-top: 0.35rem; font-weight: 900; font-size: 0.9rem; color: var(--pink); }
+.empty { grid-column: 1 / -1; padding: 2rem 1rem; text-align: center; font-weight: 900; background: #fff; border: var(--border); border-radius: var(--radius); }
+.list.compact { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.list.compact .body { display: none; }
+.list.compact .card { border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); }
+.list.compact .photo { border-bottom: 0; }
+.list.compact .badge.site { display: none; }
+.list.compact .badge.rent { font-size: 0.78rem; padding: 0 0.5rem; }
 
-.stamp {
-  flex: 0 0 auto;
-  margin: 0.15rem 0 0;
-  width: 4.2rem;
-  height: 4.2rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--stamp);
-  color: var(--stamp-ink);
-  font-size: 1.05rem;
-  transform: rotate(-8deg);
-}
-
-.kicker {
-  margin: 0;
-  color: var(--stamp);
-  font-size: 0.85rem;
-}
-
-h1 {
-  margin: 0.1rem 0 0.35rem;
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  line-height: 1.25;
-}
-
-.lede {
-  margin: 0;
-  max-width: 40rem;
-  color: var(--muted);
-}
-
-.notice {
-  margin-bottom: 1.25rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--stamp);
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.notice p {
-  margin: 0.2rem 0;
-  font-size: 0.92rem;
-}
-
-.layout {
-  display: grid;
-  gap: 1.25rem;
-  padding-bottom: 2.5rem;
-}
-
-.filters {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-  padding: 0.9rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-
-.filters label {
-  display: grid;
-  gap: 0.25rem;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.filters select,
-.filters input {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid #cfc1ae;
-  border-radius: 2px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
-}
-
-.filters select:focus,
-.filters input:focus {
-  outline: 2px solid var(--stamp);
-  outline-offset: 1px;
-}
-
-.dates {
-  display: flex;
-  gap: 0.4rem;
-  overflow-x: auto;
-  padding-bottom: 0.35rem;
-  margin-bottom: 0.4rem;
-}
-
-.dates button {
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 0.35rem 0.7rem;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.dates button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-.result-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: baseline;
-}
-
-.result-head h2 {
-  margin: 0.2rem 0;
-  font-size: 1.35rem;
-}
-
-.result-head p {
-  margin: 0;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 2;
-  background: #ebe1d0;
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.25s ease;
-}
-
-.photo:hover img {
-  transform: scale(1.03);
-}
-
-.photo .site-badge {
-  position: absolute;
-  left: 0.55rem;
-  top: 0.55rem;
-  padding: 0.1rem 0.5rem;
-  background: rgba(255, 250, 242, 0.92);
-  border: 1.5px solid currentColor;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.nophoto {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
-  font-size: 1.1rem;
-  letter-spacing: 0.1em;
-}
-
-.body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 0.8rem 0.9rem 0.95rem;
-  flex: 1 1 auto;
-}
-
-.meta {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.caption {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
-}
-
-.card h3 {
-  margin: 0.1rem 0 0.2rem;
-  font-size: 1.05rem;
-  line-height: 1.4;
-}
-
-.card h3 a {
-  color: var(--ink);
-  text-decoration-color: rgba(182, 64, 44, 0.5);
-  text-underline-offset: 0.15em;
-}
-
-.card h3 a:hover {
-  color: var(--stamp);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0;
-}
-
-.tags span {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--stamp);
-}
-
-.out {
-  margin-top: auto;
-  padding-top: 0.3rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.muted-link {
-  color: var(--muted);
-}
-
-.empty {
-  grid-column: 1 / -1;
-  padding: 1.5rem 0.2rem;
-  color: var(--muted);
-}
-
-.affiliate {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background: #f7f1e6;
-  border: 1px dashed #c9b79f;
-}
-
-.affiliate h2 {
-  margin: 0 0 0.2rem;
-  font-size: 1.15rem;
-}
-
-.ad-label {
-  margin: 0 0 0.8rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.products,
-.rakuten-list {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.products a,
-.rakuten-list a {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.65rem;
-  align-items: center;
-  padding: 0.45rem 0;
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-}
-
-.products a:hover,
-.rakuten-list a:hover {
-  color: var(--stamp);
-}
-
-.swatch {
-  width: 2rem;
-  height: 2rem;
-  border: 1.5px solid currentColor;
-}
-
-.product-name {
-  display: block;
-  font-size: 0.95rem;
-}
-
-.product-note {
-  display: block;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.rakuten-empty {
-  margin: 0.4rem 0 0;
-  color: var(--muted);
-}
-
-.rail {
-  display: none;
-  align-self: start;
-}
-
-.colophon {
-  padding: 0 0 2.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.colophon p {
-  margin: 0.2rem 0;
-}
+/* ---- affiliate ---- */
+.affiliate { margin-top: 2rem; padding: 1.1rem 1.1rem 1.2rem; background: var(--pink-l); border: var(--border); border-radius: 28px; box-shadow: var(--pop); }
+.affiliate h2 { margin: 0 0 0.15rem; font-size: 1.3rem; }
+.ad-label { margin: 0 0 0.8rem; display: inline-block; padding: 0 0.7rem; background: #fff; border: 2px solid var(--ink); border-radius: 999px; font-size: 0.75rem; font-weight: 900; }
+.products { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.products a { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; height: 100%; padding: 0.55rem 0.8rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; color: var(--ink); text-decoration: none; }
+.products a:hover { transform: translateY(-2px) rotate(-0.5deg); box-shadow: 3px 3px 0 var(--ink); }
+.num { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--bgc, var(--yellow)); font-family: var(--font-head); }
+.product-name { display: block; font-size: 0.9rem; font-weight: 700; line-height: 1.45; }
+.product-note { display: inline-block; margin-top: 0.15rem; padding: 0 0.6rem; background: var(--yellow-l); border-radius: 999px; font-size: 0.74rem; font-weight: 900; color: var(--muted); }
+.colophon { margin: 2rem auto 2rem; text-align: center; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+.colophon p { margin: 0.2rem 0; }
 
 @media (min-width: 560px) {
-  .list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .list { grid-template-columns: repeat(2, 1fr); }
+  .list.compact { grid-template-columns: repeat(3, 1fr); }
+  .toolbar { grid-template-columns: 1fr 12rem auto; align-items: end; }
+  .products { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media (min-width: 720px) {
-  .filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filters .grow {
-    grid-column: 1 / -1;
-  }
+@media (min-width: 900px) {
+  .list { grid-template-columns: repeat(3, 1fr); }
+  .list.compact { grid-template-columns: repeat(5, 1fr); }
+  .products { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 1.8rem 2rem; }
 }
-
-@media (min-width: 980px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    align-items: start;
-  }
-
-  .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .filters {
-    grid-template-columns: 1.1fr 1fr 1fr 1fr 1.3fr;
-  }
-
-  .filters .grow {
-    grid-column: auto;
-  }
-
-  .rail {
-    display: block;
-    position: sticky;
-    top: 1rem;
-    margin-top: 0;
-  }
+@media (min-width: 1200px) {
+  .list { grid-template-columns: repeat(4, 1fr); }
+  .list.compact { grid-template-columns: repeat(6, 1fr); }
 }
-    </style>
-  </head>
-  <body>
-    <header class="mast">
-      <p class="stamp">新着</p>
-      <div>
-        <p class="kicker">東京の個性派賃貸</p>
-        <h1>個性派賃貸の新着まとめ</h1>
-        <p class="lede">
-          東京R不動産、R-STORE、ガレージ賃貸、goodroom、REISM の新着を、写真つきで日ごとにまとめています。
-        </p>
-      </div>
-    </header>
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">🏠 東京の個性派賃貸 まとめ</p>
+    <h1 class="logo"><span>個性派</span><span>賃貸</span><span>ぽっぷ</span><span>！</span></h1>
+    <p class="lede">東京R不動産・R-STORE・ガレージ賃貸・goodroom・REISM の物件を、写真でまるごと一覧。タグで好みの部屋をさがそう。</p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </header>
 
-    <div class="notice" role="note">
-      <p>当サイトはアフィリエイト広告を利用しています。リンク先での購入により、運営者が報酬を受け取ることがあります。</p>
-      <p id="asof">元ページを確認し、掲載中のものだけを載せています。家賃・空室・条件の最新は、各元ページで確認してください。</p>
-      <p>写真は各物件の元ページに掲載されていた画像です。著作権は各掲載元にあります。</p>
-    </div>
+  <div class="notice" role="note">
+    <p>当サイトはアフィリエイト広告を利用しています。リンク先での購入により、運営者が報酬を受け取ることがあります。</p>
+    <p id="asof">元ページを確認し、掲載中のものだけを載せています。家賃・空室・条件の最新は、各元ページで確認してください。</p>
+    <p>写真は各物件の元ページに掲載されていた画像です。著作権は各掲載元にあります。</p>
+  </div>
 
-    <div class="layout">
-      <main id="main">
-        <form id="filters" class="filters" action="" method="get">
-          <label>
-            日付
-            <select id="date" name="date"></select>
-          </label>
-          <label>
-            エリア
-            <select id="area" name="area"></select>
-          </label>
-          <label>
-            家賃
-            <select id="rent" name="rent"></select>
-          </label>
-          <label>
-            サイト
-            <select id="site" name="site"></select>
-          </label>
-          <label class="grow">
-            キーワード
-            <input id="q" name="q" type="search" placeholder="駅・物件名・区" autocomplete="off" />
-          </label>
-        </form>
-        <div id="dates" class="dates" aria-label="最近の日付"></div>
-        <div class="result-head">
-          <h2 id="heading">新着</h2>
-          <p id="count"></p>
+  <main id="main">
+    <section class="panel" aria-label="絞り込み">
+      <form id="toolbar" class="toolbar" action="" method="get">
+        <label class="field">キーワード
+          <input id="q" name="q" type="search" placeholder="駅・物件名・区・タグ" autocomplete="off" />
+        </label>
+        <label class="field">並び順
+          <select id="sort" name="sort">
+            <option value="new">新着順（新しい順）</option>
+            <option value="rent-asc">家賃が安い順</option>
+            <option value="rent-desc">家賃が高い順</option>
+            <option value="sqm-desc">広い順</option>
+          </select>
+        </label>
+        <div class="row-btns">
+          <button type="button" id="compact" class="btn-pop" aria-pressed="false">📷 写真だけ</button>
+          <button type="button" id="clear" class="btn-pop clear">リセット</button>
         </div>
-        <div id="list" class="list" aria-live="polite"><p class="empty">読み込み中です…</p></div>
-        <section id="affiliate-main" class="affiliate" aria-label="広告"></section>
-      </main>
-      <aside id="affiliate-side" class="affiliate rail" aria-label="広告"></aside>
-    </div>
+      </form>
+      <div id="active" class="active-row" aria-label="選択中のタグ"></div>
+      <details class="tagbox" id="tagbox" open>
+        <summary>🏷 タグで絞り込む</summary>
+        <div id="taggroups"></div>
+      </details>
+    </section>
 
-    <footer class="colophon">
-      <p>個性派賃貸の新着まとめ。個人や会社の名前は入れていません。</p>
-      <p>当サイトはアフィリエイト広告を利用しています。掲載は各サイト掲載時点の情報です。</p>
-    </footer>
-    <noscript>このページは JavaScript で一覧を表示します。</noscript>
-    <script>
+    <div class="result-head">
+      <h2><span id="heading">ぜんぶの物件</span></h2>
+      <p><b id="count">0</b> 件</p>
+    </div>
+    <div id="list" class="list" aria-live="polite"><p class="empty">読み込み中です…</p></div>
+
+    <section id="affiliate" class="affiliate" aria-label="広告" hidden></section>
+  </main>
+
+  <footer class="colophon">
+    <p>個性派賃貸ぽっぷ。個人や会社の名前は入れていません。</p>
+    <p>当サイトはアフィリエイト広告を利用しています。掲載は各サイト掲載時点の情報です。</p>
+  </footer>
+  <noscript>このページは JavaScript で一覧を表示します。</noscript>
+</div>
+
+<script>
+"use strict";
+/* ============ タグ生成：catalog.json に載っている情報（タイトル・エリア・駅・間取り・広さ・家賃・サイト）だけから、読み込み時に作る ============ */
+const CATS = [
+  { id: "new", label: "新着", color: "var(--yellow)" },
+  { id: "pref", label: "都道府県", color: "var(--blue)" },
+  { id: "ward", label: "区・市", color: "var(--blue)", fold: 14 },
+  { id: "rent", label: "家賃（管理費込み）", color: "var(--orange)" },
+  { id: "size", label: "広さ", color: "var(--green)" },
+  { id: "layout", label: "間取り", color: "var(--teal)" },
+  { id: "feat", label: "こだわり", color: "var(--pink)" },
+  { id: "site", label: "掲載サイト", color: "var(--purple)" },
+];
+const RENT_BANDS = [
+  ["〜10万円", 0, 100000], ["10〜15万円", 100000, 150000], ["15〜20万円", 150000, 200000],
+  ["20〜25万円", 200000, 250000], ["25万円〜", 250000, Infinity],
+];
+const SIZE_BANDS = [
+  ["〜20㎡", 0, 20], ["20〜30㎡", 20, 30], ["30〜40㎡", 30, 40], ["40〜60㎡", 40, 60], ["60㎡〜", 60, Infinity],
+];
+const TOKYO_WARDS = "千代田区 中央区 港区 新宿区 文京区 台東区 墨田区 江東区 品川区 目黒区 大田区 世田谷区 渋谷区 中野区 杉並区 豊島区 北区 荒川区 板橋区 練馬区 足立区 葛飾区 江戸川区".split(" ");
+const CITY_PREF = {
+  横浜市: "神奈川県", 川崎市: "神奈川県", 相模原市: "神奈川県", 鎌倉市: "神奈川県", 藤沢市: "神奈川県",
+  さいたま市: "埼玉県", 川口市: "埼玉県", 越谷市: "埼玉県", 蕨市: "埼玉県", 戸田市: "埼玉県",
+  市川市: "千葉県", 浦安市: "千葉県", 船橋市: "千葉県", 松戸市: "千葉県", 千葉市: "千葉県", 柏市: "千葉県",
+  武蔵野市: "東京都", 三鷹市: "東京都", 狛江市: "東京都", 調布市: "東京都", 府中市: "東京都", 国分寺市: "東京都", 国立市: "東京都", 小金井市: "東京都", 西東京市: "東京都", 立川市: "東京都", 町田市: "東京都",
+};
+/* こだわりタグ：タイトル（と元データのtags）にはっきり書かれているものだけ */
+const FEATURES = [
+  ["ペット可", /ペット(可|OK|ＯＫ|相談|と一緒|と安全|と暮|共生)|(小型|中型|大型)犬|犬\/猫|猫\/犬|[犬猫]\d*[匹頭]?.{0,2}(OK|ＯＫ|可|相談)|猫\d匹/],
+  ["リノベ", /リノベ/],
+  ["デザイナーズ", /デザイナーズ/],
+  ["戸建て", /戸建|一戸建|メゾネット/],
+  ["ガレージ・車庫", /ガレージ|車庫|ビルトイン/],
+  ["屋上・テラス", /屋上|ルーフ|テラス/],
+  ["バルコニー", /バルコニー|ベランダ/],
+  ["庭", /庭/],
+  ["駅近", /駅近|駅チカ|エキチカ/],
+  ["古民家", /古民家|町家/],
+  ["レトロ", /レトロ|ヴィンテージ|ビンテージ/],
+  ["最上階", /最上階/],
+  ["角部屋", /角部屋/],
+  ["新築", /新築/],
+  ["吹き抜け", /吹き抜け|吹抜/],
+  ["無垢床", /無垢/],
+  ["ロフト", /ロフト/],
+  ["SOHO可", /SOHO|事務所/],
+  ["定期借家", /定期借家/],
+];
 const SITE_ORDER = ["東京R不動産", "R-STORE", "ガレージ賃貸", "goodroom", "REISM"];
 
-const SITE_COLOR = {
-  東京R不動産: "#b6402c",
-  "R-STORE": "#2a6a56",
-  ガレージ賃貸: "#c47a28",
-  goodroom: "#3c4f86",
-  REISM: "#6d4b86",
-};
-
-const RENT_BANDS = [
-  { id: "", label: "すべての家賃" },
-  { id: "lt10", label: "10万円未満", match: (rent) => rent != null && rent < 100000 },
-  { id: "10-15", label: "10〜15万円", match: (rent) => rent != null && rent >= 100000 && rent < 150000 },
-  { id: "15-20", label: "15〜20万円", match: (rent) => rent != null && rent >= 150000 && rent < 200000 },
-  { id: "20-25", label: "20〜25万円", match: (rent) => rent != null && rent >= 200000 && rent < 250000 },
-  { id: "ge25", label: "25万円以上", match: (rent) => rent != null && rent >= 250000 },
-  { id: "unknown", label: "金額の記載なし", match: (rent) => rent == null },
-];
-
-const state = {
-  date: "",
-  area: "",
-  rent: "",
-  site: "",
-  q: "",
-};
-
-let catalog = { dates: [], listings: [] };
-let affiliate = { amazon: [], rakuten: [] };
-
-async function loadJson(path) {
-  const res = await fetch(path, { cache: "no-cache" });
-  if (!res.ok) {
-    throw new Error(path + " " + res.status);
+function wardOf(area) {
+  if (!area) return "";
+  const cw = area.match(/[一-龯ぁ-んァ-ヶー]{1,6}?市[一-龯]{1,4}?区/);
+  if (cw) return cw[0];
+  const w = area.match(/[一-龯]{1,5}?区/);
+  if (w && TOKYO_WARDS.includes(w[0])) return w[0];
+  const c = area.match(/[一-龯ぁ-んァ-ヶー]{1,6}?市/);
+  return c && CITY_PREF[c[0]] ? c[0] : "";
+}
+function prefOf(ward) {
+  if (!ward) return "";
+  if (TOKYO_WARDS.includes(ward)) return "東京都";
+  const city = (ward.match(/^[一-龯ぁ-んァ-ヶー]{1,6}?市/) || [""])[0];
+  return CITY_PREF[city] || "";
+}
+function listingTags(item, newest) {
+  const tags = [];
+  const add = (cat, name) => { if (name && !tags.some((t) => t.cat === cat && t.name === name)) tags.push({ cat, name }); };
+  const ward = wardOf(item.area);
+  add("pref", prefOf(ward));
+  add("ward", ward);
+  if (typeof item.rent_total === "number") {
+    const b = RENT_BANDS.find(([, lo, hi]) => item.rent_total >= lo && item.rent_total < hi);
+    if (b) add("rent", b[0]);
   }
-  return res.json();
+  if (typeof item.sqm === "number") {
+    const b = SIZE_BANDS.find(([, lo, hi]) => item.sqm >= lo && item.sqm < hi);
+    if (b) add("size", b[0]);
+  }
+  if (item.layout) {
+    const lay = item.layout.trim();
+    add("layout", lay === "ワンルーム" || lay === "1K/1R" ? "ワンルーム・1K" : /^1R$|^1K$/.test(lay) ? "ワンルーム・1K" : lay);
+  }
+  const text = [item.title, ...(Array.isArray(item.tags) ? item.tags : [])].join(" ");
+  for (const [name, re] of FEATURES) if (re.test(text)) add("feat", name);
+  if (item.site) add("site", item.site);
+  if (newest && item.date && item.date >= newest) add("new", "新着（直近3日）");
+  return tags;
+}
+function dayShift(iso, days) {
+  const d = new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
 }
 
-function yen(amount) {
-  return amount.toLocaleString("ja-JP");
-}
+/* ============ 状態 ============ */
+const state = { sel: new Set(), q: "", sort: "new", compact: false, expandWard: false };
+let items = []; // { raw, idx, tags:[{cat,name}], keys:Set("cat:name") }
+let tagIndex = new Map(); // "cat:name" -> count
+let affiliate = { amazon: [] };
+let catalog = { listings: [] };
+const key = (cat, name) => cat + ":" + name;
 
-function formatDate(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!match) {
-    return iso;
-  }
-  return match[1] + "年" + Number(match[2]) + "月" + Number(match[3]) + "日";
+const yen = (n) => n.toLocaleString("ja-JP");
+function md(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? Number(m[2]) + "月" + Number(m[3]) + "日" : ""; }
+function rentShort(it) {
+  if (it.rent_total == null) return "家賃の記載なし";
+  const a = yen(it.rent_total) + "円";
+  return it.rent_basis === "total" ? a + "（管理費込み）" : it.rent_basis === "listed" ? a + "（表示賃料）" : "家賃" + a;
 }
-
-function formatMonthDay(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-  if (!match) {
-    return "";
-  }
-  return Number(match[2]) + "月" + Number(match[3]) + "日";
+function caption(it) {
+  const where = (it.area || "") + (it.station ? "（" + it.station + "）" : "");
+  return [where || "場所の記載なし", it.sqm != null ? it.sqm + "㎡" : "広さの記載なし", rentShort(it)].join("・");
 }
-
-function areaKey(area) {
-  if (!area) {
-    return "";
-  }
-  const cityWard = area.match(/[一-龯ぁ-んァ-ヶー]{1,8}市[一-龯]{1,6}区/);
-  if (cityWard) {
-    return cityWard[0];
-  }
-  const ward = area.match(/[一-龯]{1,8}区/);
-  if (ward) {
-    return ward[0];
-  }
-  const city = area.match(/[一-龯ぁ-んァ-ヶー]{2,8}市/);
-  return city ? city[0] : area;
+function rentBadge(it) {
+  if (it.rent_total == null) return "";
+  const man = it.rent_total / 10000;
+  return (Number.isInteger(man) ? man : man.toFixed(1).replace(/\.0$/, "")) + "万円";
 }
-
-function rentShort(item) {
-  if (item.rent_total == null) {
-    return "家賃の記載なし";
-  }
-  const amount = yen(item.rent_total) + "円";
-  if (item.rent_basis === "total") {
-    return amount + "（管理費込み）";
-  }
-  if (item.rent_basis === "listed") {
-    return amount + "（表示賃料）";
-  }
-  return "家賃" + amount;
-}
-
-/* 写真の下の見出し：場所（駅）・広さ㎡・家賃（管理費込み／表示賃料） */
-function caption(item) {
-  const place = item.area || "";
-  const where = place + (item.station ? "（" + item.station + "）" : "");
-  const size = item.sqm != null ? item.sqm + "㎡" : "広さの記載なし";
-  return [where || "場所の記載なし", size, rentShort(item)].join("・");
-}
-
-/* 写真の場所。data/catalog.json の image（photos/xxx.jpg）か image_thumb（xxx.jpg）を使う */
-function photoPath(item) {
-  const img = typeof item.image === "string" ? item.image.trim() : "";
-  if (/^(photos\/|\.\/photos\/)/.test(img)) {
-    return img.replace(/^\.\//, "");
-  }
-  const thumb = typeof item.image_thumb === "string" ? item.image_thumb.trim() : "";
-  if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(thumb)) {
-    return "photos/" + thumb;
-  }
-  if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(img)) {
-    return "photos/" + img;
-  }
+function photoPath(it) {
+  const img = typeof it.image === "string" ? it.image.trim() : "";
+  if (/^(\.\/)?photos\//.test(img)) return img.replace(/^\.\//, "");
+  const th = typeof it.image_thumb === "string" ? it.image_thumb.trim() : "";
+  if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(th)) return "photos/" + th;
+  if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(img)) return "photos/" + img;
   return "";
 }
-
-function safeHttpUrl(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      return "";
-    }
-    return url.href;
-  } catch {
-    return "";
-  }
-}
-
+function safeUrl(v) { try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:" ? u.href : ""; } catch { return ""; } }
 function amazonUrl(asin) {
-  if (!/^[A-Z0-9]{10}$/.test(asin)) {
-    return "";
-  }
+  if (!/^[A-Z0-9]{10}$/.test(asin || "")) return "";
   const tag = affiliate.amazon_tag || "";
   return "https://www.amazon.co.jp/dp/" + asin + (tag ? "?tag=" + encodeURIComponent(tag) : "");
 }
+async function loadJson(p) { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }
 
-function readState() {
-  const params = new URLSearchParams(window.location.search);
-  state.date = params.get("date") || "";
-  state.area = params.get("area") || "";
-  state.rent = params.get("rent") || "";
-  state.site = params.get("site") || "";
-  state.q = params.get("q") || "";
+/* ============ URL ============ */
+function readUrl() {
+  const p = new URLSearchParams(location.search);
+  state.q = p.get("q") || "";
+  state.sort = ["new", "rent-asc", "rent-desc", "sqm-desc"].includes(p.get("sort")) ? p.get("sort") : "new";
+  state.compact = p.get("view") === "photo";
+  for (const t of (p.get("tags") || "").split(",")) if (t.includes(":")) state.sel.add(t);
+}
+function writeUrl() {
+  const p = new URLSearchParams();
+  if (state.sel.size) p.set("tags", [...state.sel].join(","));
+  if (state.q) p.set("q", state.q);
+  if (state.sort !== "new") p.set("sort", state.sort);
+  if (state.compact) p.set("view", "photo");
+  const s = p.toString();
+  try { history.replaceState(null, "", s ? location.pathname + "?" + decodeURIComponent(s).replace(/ /g, "%20") : location.pathname); } catch (e) { /* file:// */ }
 }
 
-function writeState() {
-  const params = new URLSearchParams();
-  if (state.date) {
-    params.set("date", state.date);
+/* ============ フィルタ・並び替え ============ */
+function matches(it) {
+  const byCat = new Map();
+  for (const k of state.sel) { const c = k.slice(0, k.indexOf(":")); (byCat.get(c) || byCat.set(c, []).get(c)).push(k); }
+  for (const ks of byCat.values()) if (!ks.some((k) => it.keys.has(k))) return false; // 同じ種類はOR、違う種類はAND
+  const q = state.q.trim().toLowerCase();
+  if (q) {
+    const hay = [it.raw.title, it.raw.area, it.raw.station, it.raw.site, it.raw.layout, ...it.tags.map((t) => t.name)].join(" ").toLowerCase();
+    if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
-  if (state.area) {
-    params.set("area", state.area);
-  }
-  if (state.rent) {
-    params.set("rent", state.rent);
-  }
-  if (state.site) {
-    params.set("site", state.site);
-  }
-  if (state.q) {
-    params.set("q", state.q);
-  }
-  const query = params.toString();
-  const next = query ? window.location.pathname + "?" + query : window.location.pathname;
-  try {
-    window.history.replaceState(null, "", next);
-  } catch (error) {
-    /* file:// では履歴を書き換えられないことがある。絞り込み自体は動く。 */
-  }
+  return true;
+}
+function sorted(list) {
+  const a = [...list];
+  const num = (v, dir) => (v == null ? Infinity : dir * v);
+  if (state.sort === "rent-asc") a.sort((x, y) => num(x.raw.rent_total, 1) - num(y.raw.rent_total, 1) || x.idx - y.idx);
+  else if (state.sort === "rent-desc") a.sort((x, y) => num(x.raw.rent_total, -1) - num(y.raw.rent_total, -1) || x.idx - y.idx);
+  else if (state.sort === "sqm-desc") a.sort((x, y) => num(x.raw.sqm, -1) - num(y.raw.sqm, -1) || x.idx - y.idx);
+  else a.sort((x, y) => (y.raw.date || "").localeCompare(x.raw.date || "") || x.idx - y.idx);
+  return a;
 }
 
-function latestDate() {
-  const dated = catalog.dates.find((row) => row.count > 0);
-  return dated ? dated.date : "";
+/* ============ 描画 ============ */
+const CHIP_COLORS = ["var(--blue-l)", "var(--pink-l)", "var(--yellow-l)", "var(--green-l)", "var(--purple-l)", "var(--orange-l)"];
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function chip(cat, name, opts = {}) {
+  const k = key(cat, name);
+  const b = el("button", "chip cat-" + cat);
+  b.type = "button";
+  b.setAttribute("aria-pressed", String(state.sel.has(k)));
+  b.append(name === "新着（直近3日）" ? "✨ " + name : name);
+  if (opts.count != null) b.append(" ", el("small", "", String(opts.count)));
+  b.addEventListener("click", () => { state.sel.has(k) ? state.sel.delete(k) : state.sel.add(k); render(); });
+  return b;
 }
-
-function filteredListings() {
-  const band = RENT_BANDS.find((item) => item.id === state.rent);
-  const query = state.q.trim().toLowerCase();
-  return catalog.listings.filter((item) => {
-    if (state.date && state.date !== "all" && item.date !== state.date) {
-      return false;
-    }
-    if (state.area && areaKey(item.area) !== state.area) {
-      return false;
-    }
-    if (band && band.match && !band.match(item.rent_total)) {
-      return false;
-    }
-    if (state.site && item.site !== state.site) {
-      return false;
-    }
-    if (query) {
-      const haystack = [item.title, item.area, item.station, item.site, item.layout]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(query)) {
-        return false;
-      }
-    }
-    return true;
-  });
+function orderedNames(cat) {
+  const names = [...tagIndex.keys()].filter((k) => k.startsWith(cat + ":")).map((k) => k.slice(cat.length + 1));
+  const fixed = cat === "rent" ? RENT_BANDS.map((b) => b[0]) : cat === "size" ? SIZE_BANDS.map((b) => b[0]) : cat === "site" ? SITE_ORDER : null;
+  if (fixed) return names.sort((a, b) => (fixed.indexOf(a) < 0 ? 99 : fixed.indexOf(a)) - (fixed.indexOf(b) < 0 ? 99 : fixed.indexOf(b)));
+  return names.sort((a, b) => tagIndex.get(key(cat, b)) - tagIndex.get(key(cat, a)) || a.localeCompare(b, "ja"));
 }
-
-function fillSelect(select, options, current) {
-  select.replaceChildren();
-  for (const option of options) {
-    const node = document.createElement("option");
-    node.value = option.value;
-    node.textContent = option.label;
-    if (option.value === current) {
-      node.selected = true;
-    }
-    select.appendChild(node);
-  }
-  if ([...select.options].some((option) => option.value === current)) {
-    select.value = current;
-  }
-}
-
-function renderFilters() {
-  const dateOptions = [{ value: "all", label: "すべての日" }];
-  for (const row of catalog.dates) {
-    dateOptions.push({
-      value: row.date,
-      label: formatDate(row.date) + "（" + row.count + "件）",
-    });
-  }
-  fillSelect(document.getElementById("date"), dateOptions, state.date || latestDate());
-
-  const areas = new Map();
-  for (const item of catalog.listings) {
-    const key = areaKey(item.area);
-    if (!key) {
-      continue;
-    }
-    areas.set(key, (areas.get(key) || 0) + 1);
-  }
-  const areaOptions = [{ value: "", label: "すべてのエリア" }];
-  const areaNames = [...areas.keys()].sort((a, b) => a.localeCompare(b, "ja"));
-  for (const name of areaNames) {
-    areaOptions.push({ value: name, label: name + "（" + areas.get(name) + "）" });
-  }
-  fillSelect(document.getElementById("area"), areaOptions, state.area);
-
-  fillSelect(
-    document.getElementById("rent"),
-    RENT_BANDS.map((band) => ({ value: band.id, label: band.label })),
-    state.rent,
-  );
-
-  const sitesPresent = new Set(catalog.listings.map((item) => item.site).filter(Boolean));
-  const siteOptions = [{ value: "", label: "すべてのサイト" }];
-  for (const site of SITE_ORDER) {
-    if (sitesPresent.has(site)) {
-      siteOptions.push({ value: site, label: site });
-    }
-  }
-  for (const site of sitesPresent) {
-    if (!SITE_ORDER.includes(site)) {
-      siteOptions.push({ value: site, label: site });
-    }
-  }
-  fillSelect(document.getElementById("site"), siteOptions, state.site);
-  document.getElementById("q").value = state.q;
-}
-
-function renderDateChips() {
-  const wrap = document.getElementById("dates");
-  wrap.replaceChildren();
-  const recent = catalog.dates.filter((row) => row.count > 0).slice(0, 8);
-  for (const row of recent) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = formatDate(row.date).slice(5) + " " + row.count + "件";
-    button.setAttribute("aria-pressed", String(state.date === row.date));
-    button.addEventListener("click", () => {
-      state.date = row.date;
-      document.getElementById("date").value = row.date;
-      render();
-    });
-    wrap.appendChild(button);
-  }
-}
-
-function noPhoto(holder) {
-  const span = document.createElement("span");
-  span.className = "nophoto";
-  span.textContent = "写真なし";
-  holder.appendChild(span);
-}
-
-function renderPhoto(item, href, text) {
-  const holder = document.createElement(href ? "a" : "div");
-  holder.className = "photo";
-  if (href) {
-    holder.href = href;
-    holder.target = "_blank";
-    holder.rel = "noopener noreferrer";
-    holder.setAttribute("aria-label", (item.title || "物件") + "の元ページを見る");
-  }
-  const src = photoPath(item);
-  if (src) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = text;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.width = 480;
-    img.height = 320;
-    img.addEventListener("error", () => {
-      img.remove();
-      noPhoto(holder);
-    });
-    holder.appendChild(img);
-  } else {
-    noPhoto(holder);
-  }
-  if (item.site) {
-    const badge = document.createElement("span");
-    badge.className = "site-badge";
-    badge.style.color = SITE_COLOR[item.site] || "#8a8175";
-    badge.textContent = item.site;
-    holder.appendChild(badge);
-  }
-  return holder;
-}
-
-function renderCard(item) {
-  const article = document.createElement("article");
-  article.className = "card";
-  const href = safeHttpUrl(item.url);
-  const text = caption(item);
-  article.appendChild(renderPhoto(item, href, text));
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const meta = document.createElement("p");
-  meta.className = "meta";
-  const checked = formatMonthDay(item.checked_at);
-  meta.textContent = [
-    formatDate(item.date),
-    item.site || "サイト記載なし",
-    checked ? checked + "時点で掲載中" : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-  const cap = document.createElement("p");
-  cap.className = "caption";
-  cap.textContent = text;
-
-  const title = document.createElement("h3");
-  if (href) {
-    const a = document.createElement("a");
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = item.title || "物件名の記載なし";
-    title.appendChild(a);
-  } else {
-    title.textContent = item.title || "物件名の記載なし";
-  }
-
-  body.append(meta, cap, title);
-  if (item.layout) {
-    const layout = document.createElement("p");
-    layout.className = "meta";
-    layout.textContent = "間取り " + item.layout;
-    body.appendChild(layout);
-  }
-  if (item.tags && item.tags.length) {
-    const tags = document.createElement("p");
-    tags.className = "tags";
-    for (const tag of item.tags) {
-      const span = document.createElement("span");
-      span.textContent = tag;
-      tags.appendChild(span);
-    }
-    body.appendChild(tags);
-  }
-  if (href) {
-    const link = document.createElement("a");
-    link.className = "out";
-    link.href = href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "元ページを見る";
-    body.appendChild(link);
-  } else {
-    const span = document.createElement("span");
-    span.className = "muted-link out";
-    span.textContent = "元ページのURLは記載なし";
-    body.appendChild(span);
-  }
-  article.appendChild(body);
-  return article;
-}
-
-function renderList() {
-  const items = filteredListings();
-  const heading = document.getElementById("heading");
-  if (state.date && state.date !== "all") {
-    heading.textContent = formatDate(state.date) + "の新着";
-  } else {
-    heading.textContent = "すべての新着";
-  }
-  document.getElementById("count").textContent = items.length + "件";
-  const list = document.getElementById("list");
-  list.replaceChildren();
-  if (!items.length) {
-    const empty = document.createElement("p");
-    empty.className = "empty";
-    empty.textContent = "条件に合う物件はありません。";
-    list.appendChild(empty);
-    return;
-  }
-  for (const item of items) {
-    list.appendChild(renderCard(item));
-  }
-}
-
-function swatch() {
-  const node = document.createElement("span");
-  node.className = "swatch";
-  node.setAttribute("aria-hidden", "true");
-  return node;
-}
-
-function renderAffiliate(root, compact) {
+function renderTagGroups() {
+  const root = document.getElementById("taggroups");
   root.replaceChildren();
-  const amazonProducts = Array.isArray(affiliate.amazon) ? affiliate.amazon : [];
-  const rakutenItems = Array.isArray(affiliate.rakuten) ? affiliate.rakuten : [];
-  if (!amazonProducts.length && !rakutenItems.length) {
-    root.hidden = true;
-    return;
-  }
-  root.hidden = false;
-  const title = document.createElement("h2");
-  title.textContent = "新生活・一人暮らしのインテリア / 家電";
-  const label = document.createElement("p");
-  label.className = "ad-label";
-  label.textContent = "広告（アフィリエイト）";
-  root.append(title, label);
-
-  const amazon = document.createElement("ul");
-  amazon.className = "products";
-  const products = compact ? amazonProducts.slice(0, 5) : amazonProducts;
-  for (const product of products) {
-    const href = product.url ? safeHttpUrl(product.url) : amazonUrl(product.asin || "");
-    if (!href || !product.name) {
-      continue;
-    }
-    const li = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = href;
-    link.target = "_blank";
-    link.rel = "sponsored noopener noreferrer";
-    const text = document.createElement("span");
-    const name = document.createElement("span");
-    name.className = "product-name";
-    name.textContent = product.name;
-    text.appendChild(name);
-    if (product.note) {
-      const note = document.createElement("span");
-      note.className = "product-note";
-      note.textContent = product.note;
-      text.appendChild(note);
-    }
-    link.append(swatch(), text);
-    li.appendChild(link);
-    amazon.appendChild(li);
-  }
-  if (amazon.children.length) {
-    root.appendChild(amazon);
-  }
-
-  if (!rakutenItems.length) {
-    return;
-  }
-  const rakutenTitle = document.createElement("h2");
-  rakutenTitle.textContent = "楽天市場";
-  root.appendChild(rakutenTitle);
-  const list = document.createElement("ul");
-  list.className = "rakuten-list";
-  for (const item of rakutenItems) {
-    const href = safeHttpUrl(item.url || "");
-    if (!href || !item.name) {
-      continue;
-    }
-    const li = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = href;
-    link.target = "_blank";
-    link.rel = "sponsored noopener noreferrer";
-    const text = document.createElement("span");
-    const name = document.createElement("span");
-    name.className = "product-name";
-    name.textContent = item.name;
-    text.appendChild(name);
-    if (item.price_note) {
-      const note = document.createElement("span");
-      note.className = "product-note";
-      note.textContent = item.price_note;
-      text.appendChild(note);
-    }
-    link.append(swatch(), text);
-    li.appendChild(link);
-    list.appendChild(li);
-  }
-  root.appendChild(list);
-}
-
-function renderCheckedNote() {
-  const note = document.getElementById("asof");
-  const stamp = formatMonthDay(catalog.checked_at);
-  if (!stamp) {
-    return;
-  }
-  note.textContent =
-    stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
-}
-
-function render() {
-  if (!state.date) {
-    state.date = latestDate();
-  }
-  writeState();
-  renderCheckedNote();
-  renderFilters();
-  renderDateChips();
-  renderList();
-  renderAffiliate(document.getElementById("affiliate-main"), false);
-  renderAffiliate(document.getElementById("affiliate-side"), true);
-}
-
-function bindFilters() {
-  const form = document.getElementById("filters");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-  });
-  for (const id of ["date", "area", "rent", "site"]) {
-    document.getElementById(id).addEventListener("change", (event) => {
-      state[id] = event.target.value;
-      render();
+  for (const cat of CATS) {
+    const names = orderedNames(cat.id);
+    if (!names.length) continue;
+    const g = el("div", "taggroup");
+    g.style.setProperty("--gc", cat.color);
+    g.appendChild(el("h3", "", cat.label));
+    const chips = el("div", "chips");
+    const limit = cat.fold && !state.expandWard ? cat.fold : names.length;
+    names.forEach((n, i) => {
+      if (i < limit || state.sel.has(key(cat.id, n))) chips.appendChild(chip(cat.id, n, { count: tagIndex.get(key(cat.id, n)) }));
     });
+    if (cat.fold && names.length > cat.fold) {
+      const m = el("button", "chip more", state.expandWard ? "たたむ ▲" : "もっと見る +" + (names.length - cat.fold));
+      m.type = "button";
+      m.addEventListener("click", () => { state.expandWard = !state.expandWard; render(); });
+      chips.appendChild(m);
+    }
+    g.appendChild(chips);
+    root.appendChild(g);
   }
-  document.getElementById("q").addEventListener("input", (event) => {
-    state.q = event.target.value;
-    render();
+}
+function renderActive() {
+  const row = document.getElementById("active");
+  row.replaceChildren();
+  if (!state.sel.size && !state.q) return;
+  row.appendChild(el("strong", "", "選択中："));
+  for (const k of state.sel) {
+    const i = k.indexOf(":");
+    const c = chip(k.slice(0, i), k.slice(i + 1));
+    c.append(" ✕");
+    row.appendChild(c);
+  }
+  if (state.q) { const q = el("span", "chip cat-site", "「" + state.q + "」"); q.setAttribute("aria-pressed", "true"); row.appendChild(q); }
+}
+function renderCard(it, i) {
+  const r = it.raw, href = safeUrl(r.url), text = caption(r);
+  const card = el("article", "card");
+  const ph = el(href ? "a" : "div", "photo");
+  ph.style.setProperty("--ph", CHIP_COLORS[i % CHIP_COLORS.length]);
+  if (href) { ph.href = href; ph.target = "_blank"; ph.rel = "noopener noreferrer"; ph.setAttribute("aria-label", (r.title || "物件") + "の元ページを見る"); }
+  const src = photoPath(r);
+  const noPhoto = () => ph.appendChild(el("span", "nophoto", "写真なし"));
+  if (src) {
+    const img = new Image();
+    img.src = src; img.alt = text; img.loading = "lazy"; img.decoding = "async"; img.width = 480; img.height = 360;
+    img.addEventListener("error", () => { img.remove(); noPhoto(); });
+    ph.appendChild(img);
+  } else noPhoto();
+  if (r.site) ph.appendChild(el("span", "badge site", r.site));
+  if (it.keys.has(key("new", "新着（直近3日）"))) ph.appendChild(el("span", "badge new", "NEW"));
+  const rb = rentBadge(r);
+  if (rb) ph.appendChild(el("span", "badge rent", rb));
+  card.appendChild(ph);
+
+  const body = el("div", "body");
+  body.appendChild(el("p", "caption", text));
+  const h = el("h3");
+  if (href) { const a = el("a", "", r.title || "物件名の記載なし"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; h.appendChild(a); }
+  else h.textContent = r.title || "物件名の記載なし";
+  body.appendChild(h);
+  body.appendChild(el("p", "meta", [md(r.date) + " 掲載", r.layout ? "間取り " + r.layout : "", md(r.checked_at) ? md(r.checked_at) + "時点で掲載中" : ""].filter(Boolean).join(" ・ ")));
+  const chips = el("div", "chips");
+  for (const t of it.tags) if (["feat", "ward", "rent"].includes(t.cat)) chips.appendChild(chip(t.cat, t.name));
+  body.appendChild(chips);
+  if (href) { const a = el("a", "out", "元ページを見る →"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; body.appendChild(a); }
+  card.appendChild(body);
+  return card;
+}
+function renderList() {
+  const shown = sorted(items.filter(matches));
+  document.getElementById("count").textContent = String(shown.length);
+  document.getElementById("heading").textContent = state.sel.size || state.q ? "さがした物件" : "ぜんぶの物件";
+  const list = document.getElementById("list");
+  list.classList.toggle("compact", state.compact);
+  list.replaceChildren();
+  if (!shown.length) { list.appendChild(el("p", "empty", "条件に合う物件はありません。タグをはずしてみてね。")); return; }
+  const frag = document.createDocumentFragment();
+  shown.forEach((it, i) => frag.appendChild(renderCard(it, i)));
+  list.appendChild(frag);
+}
+function renderAffiliate() {
+  const root = document.getElementById("affiliate");
+  root.replaceChildren();
+  const prods = (Array.isArray(affiliate.amazon) ? affiliate.amazon : []).map((p) => ({ p, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) })).filter((x) => x.href && x.p.name);
+  if (!prods.length) { root.hidden = true; return; }
+  root.hidden = false;
+  root.appendChild(el("h2", "", "🛋 賃貸ぐらしにちょうどいい！おすすめアイテム"));
+  root.appendChild(el("p", "ad-label", "広告（アフィリエイト）"));
+  const ul = el("ul", "products");
+  const bgs = ["var(--yellow)", "var(--pink)", "var(--blue)", "var(--green)", "var(--purple)", "var(--orange)"];
+  prods.forEach(({ p, href }, i) => {
+    const li = el("li"), a = el("a");
+    a.href = href; a.target = "_blank"; a.rel = "sponsored noopener noreferrer";
+    const n = el("span", "num", String(i + 1)); n.style.setProperty("--bgc", bgs[i % bgs.length]);
+    const t = el("span");
+    t.appendChild(el("span", "product-name", p.name));
+    if (p.note) t.appendChild(el("span", "product-note", p.note));
+    a.append(n, t); li.appendChild(a); ul.appendChild(li);
   });
+  root.appendChild(ul);
+}
+function renderStats() {
+  const s = document.getElementById("stats");
+  s.replaceChildren();
+  const sites = new Set(items.map((i) => i.raw.site).filter(Boolean)).size;
+  const wards = [...tagIndex.keys()].filter((k) => k.startsWith("ward:")).length;
+  const mk = (n, label) => { const d = el("span", "stat"); const b = el("b", "", String(n)); d.append(b, " " + label); return d; };
+  s.append(mk(items.length, "件の物件"), mk(wards, "つの区・市"), mk(sites, "サイト"), mk(tagIndex.size, "種類のタグ"));
+}
+function renderControls() {
+  document.getElementById("q").value = state.q;
+  document.getElementById("sort").value = state.sort;
+  document.getElementById("compact").setAttribute("aria-pressed", String(state.compact));
+}
+function render() {
+  writeUrl();
+  renderControls();
+  renderActive();
+  renderTagGroups();
+  renderList();
+}
+function bind() {
+  document.getElementById("toolbar").addEventListener("submit", (e) => e.preventDefault());
+  document.getElementById("q").addEventListener("input", (e) => { state.q = e.target.value; writeUrl(); renderActive(); renderList(); });
+  document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  document.getElementById("compact").addEventListener("click", () => { state.compact = !state.compact; render(); });
+  document.getElementById("clear").addEventListener("click", () => { state.sel.clear(); state.q = ""; state.sort = "new"; render(); });
 }
 
 async function main() {
-  readState();
-  bindFilters();
-  const [cat, aff] = await Promise.allSettled([
-    loadJson("data/catalog.json"),
-    loadJson("data/affiliate.json"),
-  ]);
-  if (aff.status === "fulfilled" && aff.value) {
-    affiliate = aff.value;
+  readUrl();
+  bind();
+  if (window.matchMedia("(max-width: 700px)").matches && !state.sel.size) document.getElementById("tagbox").open = false;
+  const [cat, aff] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json")]);
+  if (aff.status === "fulfilled" && aff.value) affiliate = aff.value;
+  if (cat.status !== "fulfilled" || !cat.value || !Array.isArray(cat.value.listings)) {
+    const l = document.getElementById("list"); l.replaceChildren(el("p", "empty", "物件データを読み込めませんでした。時間をおいて再読み込みしてください。"));
+    renderAffiliate();
+    return;
   }
-  if (cat.status === "fulfilled" && cat.value && Array.isArray(cat.value.listings)) {
-    catalog = cat.value;
-    if (!Array.isArray(catalog.dates)) {
-      catalog.dates = [];
-    }
-    render();
-  } else {
-    const list = document.getElementById("list");
-    list.replaceChildren();
-    const p = document.createElement("p");
-    p.className = "empty";
-    p.textContent = "物件データを読み込めませんでした。時間をおいて再読み込みしてください。";
-    list.appendChild(p);
-    renderAffiliate(document.getElementById("affiliate-main"), false);
-  }
+  catalog = cat.value;
+  const maxDate = catalog.listings.map((x) => x.date).filter(Boolean).sort().pop();
+  const newest = maxDate ? dayShift(maxDate, -2) : "";
+  items = catalog.listings.map((raw, idx) => {
+    const tags = listingTags(raw, newest);
+    return { raw, idx, tags, keys: new Set(tags.map((t) => key(t.cat, t.name))) };
+  });
+  tagIndex = new Map();
+  for (const it of items) for (const k of it.keys) tagIndex.set(k, (tagIndex.get(k) || 0) + 1);
+  const stamp = md(catalog.checked_at);
+  if (stamp) document.getElementById("asof").textContent = stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
+  renderStats();
+  render();
+  renderAffiliate();
 }
-
 main();
-    </script>
-  </body>
+</script>
+</body>
 </html>
