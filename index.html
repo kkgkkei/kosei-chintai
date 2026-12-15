@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-tags="compact-2026" data-carousel="2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-tags="compact-2026" data-carousel="2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,6 +14,23 @@
 <meta name="apple-mobile-web-app-title" content="個性派賃貸" />
 <meta name="application-name" content="個性派賃貸" />
 <meta name="theme-color" content="#faf9f7" />
+<meta property="og:title" content="個性派賃貸｜写真でみる個性派賃貸まとめ" />
+<meta property="og:description" content="東京・神奈川・千葉・埼玉のリノベ・デザイナーズ賃貸の新着を、写真つきでまとめて一覧。エリア・家賃・広さ・こだわりタグで絞り込めます。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kkgkkei.github.io/kosei-chintai/" />
+<meta property="og:image" content="https://kkgkkei.github.io/kosei-chintai/og-image.jpg" />
+<meta property="og:image:secure_url" content="https://kkgkkei.github.io/kosei-chintai/og-image.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="個性派賃貸 — 東京・神奈川・千葉・埼玉のリノベ・デザイナーズ賃貸 新着まとめ" />
+<meta property="og:site_name" content="個性派賃貸" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="個性派賃貸｜写真でみる個性派賃貸まとめ" />
+<meta name="twitter:description" content="東京・神奈川・千葉・埼玉のリノベ・デザイナーズ賃貸の新着を、写真つきでまとめて一覧。エリア・家賃・広さ・こだわりタグで絞り込めます。" />
+<meta name="twitter:image" content="https://kkgkkei.github.io/kosei-chintai/og-image.jpg" />
+<meta name="twitter:image:alt" content="個性派賃貸 — 東京・神奈川・千葉・埼玉のリノベ・デザイナーズ賃貸 新着まとめ" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -178,6 +195,9 @@ details.tagbox[open] > summary::after { content: "–"; }
 .card.ad .photo img { object-fit: contain; padding: 1.2rem; }
 .card.ad .badge.site { background: transparent; color: var(--muted); font-family: var(--font-latin); font-style: italic; font-size: 0.8rem; letter-spacing: 0.1em; padding-left: 0; }
 .card.ad .caption { font-size: 0.86rem; }
+.card.ad { transition: opacity 0.45s ease; }
+.card.ad.ad-fading { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .card.ad { transition: none; } }
 .more-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 3rem 0 0; }
 .more-wrap[hidden] { display: none; }
 .more-wrap .btn-pop { min-width: 12rem; }
@@ -693,6 +713,115 @@ function setupMore() {
   }
 }
 let adProducts = [];
+function shuffleInPlace(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---- 広告の定期入れ替え（約30秒ごと。通信はしない） ---- */
+const AD_ROTATE_MS = 30000;
+const AD_FADE_MS = 450;
+const visibleAdCards = new Set();
+let adCardObserver = null;
+function observeAdCard(card) {
+  if (!("IntersectionObserver" in window)) { visibleAdCards.add(card); return; }
+  if (!adCardObserver) {
+    adCardObserver = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visibleAdCards.add(e.target); else visibleAdCards.delete(e.target);
+      }
+    }, { threshold: 0.2 });
+  }
+  adCardObserver.observe(card);
+}
+function fillAdCard(card, p) {
+  const ph = card.querySelector("a.photo");
+  ph.href = p.href;
+  ph.setAttribute("aria-label", p.name + "（広告）");
+  const badge = ph.querySelector(".badge");
+  ph.replaceChildren();
+  const holder = el("span", "adimg");
+  holder.style.cssText = "display:contents";
+  prodImage(p, ph, p.name);
+  if (badge) ph.appendChild(badge);
+  card.querySelector(".caption").textContent = p.name;
+  const meta = card.querySelector(".meta");
+  if (meta) meta.textContent = (p.note ? p.note + " ・ " : "") + "広告";
+  const out = card.querySelector("a.out");
+  if (out) out.href = p.href;
+  card.dataset.adIdx = String(adProducts.indexOf(p));
+}
+function rotateAdCards() {
+  const n = adProducts.length;
+  if (n < 2) return;
+  const cards = [...document.querySelectorAll(".card.ad")];
+  const shown = new Set(cards.map((c) => Number(c.dataset.adIdx)));
+  for (const card of cards) {
+    if (!card.isConnected || !visibleAdCards.has(card) || card.matches(":hover")) continue;
+    // いま一覧に出ていない商品から選ぶ
+    let idx = Number(card.dataset.adIdx);
+    for (let t = 0; t < n; t++) {
+      idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
+      if (!shown.has(idx)) break;
+    }
+    shown.delete(Number(card.dataset.adIdx));
+    shown.add(idx);
+    const p = adProducts[idx];
+    card.classList.add("ad-fading");
+    setTimeout(() => {
+      if (card.isConnected) fillAdCard(card, p);
+      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("ad-fading")));
+    }, AD_FADE_MS);
+  }
+}
+
+/* 帯：先頭の商品を末尾へ回す。利用者が横スクロール中・操作直後は見送る */
+let stripEl = null, stripTouchedAt = 0, stripRotateTimer = 0;
+function setupStripRotation(strip) {
+  stripEl = strip;
+  const touch = () => { stripTouchedAt = Date.now(); };
+  for (const ev of ["pointerdown", "touchstart", "wheel", "mouseenter", "focusin"]) strip.addEventListener(ev, touch, { passive: true });
+  strip.parentElement.querySelectorAll(".aff-nav button").forEach((b) => b.addEventListener("click", touch));
+}
+function stripInView() {
+  if (!stripEl) return false;
+  const r = stripEl.getBoundingClientRect();
+  return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+}
+function rotateStrip() {
+  const strip = stripEl;
+  if (!strip || strip.children.length < 2 || !stripInView()) return;
+  if (Date.now() - stripTouchedAt < AD_ROTATE_MS) return;
+  const first = strip.firstElementChild;
+  const step = strip.children[1].offsetLeft - first.offsetLeft;
+  if (!(step > 0)) return;
+  const before = strip.scrollLeft;
+  const snap = strip.style.scrollSnapType;
+  strip.style.scrollSnapType = "none";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  strip.scrollTo({ left: before + step, behavior: reduce ? "auto" : "smooth" });
+  clearTimeout(stripRotateTimer);
+  stripRotateTimer = setTimeout(() => {
+    // アニメーション中に利用者が動かしていたら、並べ替えはしない
+    if (Math.abs(strip.scrollLeft - (before + step)) < 4 || strip.scrollLeft >= before + step - 4) {
+      strip.appendChild(first);
+      strip.scrollLeft = Math.max(0, strip.scrollLeft - step);
+      // 末尾へ回った商品の画像がまだなら、見えたときに読めるよう監視を続ける（要素はそのまま）
+    }
+    strip.style.scrollSnapType = snap;
+  }, reduce ? 50 : 700);
+}
+function startAdRotation() {
+  setInterval(() => {
+    if (document.hidden) return;
+    rotateAdCards();
+    rotateStrip();
+  }, AD_ROTATE_MS);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) stripTouchedAt = Math.min(stripTouchedAt, Date.now()); });
+}
 function prodLink(p, cls) {
   const a = el("a", cls);
   a.href = p.href; a.target = "_blank"; a.rel = "sponsored noopener noreferrer";
@@ -727,6 +856,7 @@ function renderAffiliate() {
   adProducts = (Array.isArray(affiliate.amazon) ? affiliate.amazon : [])
     .map((p, i) => ({ ...p, n: i + 1, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) }))
     .filter((p) => p.href && p.name);
+  shuffleInPlace(adProducts); // 訪れるたびに並びを変える
   if (!adProducts.length) { root.hidden = true; return; }
   root.hidden = false;
   const head = el("div", "aff-head");
@@ -754,9 +884,12 @@ function renderAffiliate() {
   }
   root.append(head, strip);
   watchDeferredAff(strip);
+  setupStripRotation(strip);
 }
 function adCard(p) {
   const card = el("article", "card ad");
+  card.dataset.adIdx = String(adProducts.indexOf(p));
+  observeAdCard(card);
   const ph = prodLink(p, "photo");
   ph.setAttribute("aria-label", p.name + "（広告）");
   prodImage(p, ph, p.name);
@@ -823,6 +956,7 @@ async function main() {
   const stamp = md(catalog.checked_at);
   if (stamp) document.getElementById("asof").textContent = stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
   setupMore();
+  startAdRotation();
   renderStats();
   renderAffiliate();
   render();
