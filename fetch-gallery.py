@@ -174,10 +174,45 @@ def pick_tpo(page, url):
     return res
 
 
+def pick_tato(page, url):
+    """TATO DESIGN: detail.html?houseno=<id> の写真スライダー div.slide の background-image。
+    間取り図（class に layoutSlide）、thum_ サムネイル、他物件（SIMILAR）の写真は除く"""
+    hid = parse_qs(urlparse(url).query).get("houseno", [""])[0]
+    res = []
+    for m in re.finditer(r'<div class="slide([^"]*)"[^>]*style="background-image:\s*url\(([^)]+)\)', page):
+        if "layoutSlide" in m.group(1):
+            continue
+        u = urljoin(url, html.unescape(m.group(2).strip("'\" ")))
+        path = urlparse(u).path
+        b = os.path.basename(path)
+        if hid and f"/room/img/up/{hid}/" not in path:
+            continue
+        if b.startswith("thum_") or not re.search(r"\.jpe?g$", b, re.I):
+            continue
+        res.append(u)
+    return res
+
+
+def pick_cocohouse(page, url):
+    """COCO-HOUSE（ココハウス）: /photo/<id>.jpeg と /photo/<id>_N.jpeg（本体スライダー、data-lazy）。
+    _thum / _s / _on の小画像、photo_housing（スタッフ等）、他物件の写真は除く"""
+    pid = parse_qs(urlparse(url).query).get("id", [""])[0]
+    res = []
+    for m in re.finditer(r'(?:src|data-lazy|data-src|content)\s*=\s*["\']([^"\']*?/photo/[^"\']+?\.(?:jpe?g|png|webp)(?:\?[^"\']*)?)["\']', page, re.I):
+        u = urljoin(url, html.unescape(m.group(1)))
+        b = os.path.basename(urlparse(u).path)
+        mm = re.match(r"(\d+)(?:_(\d+))?\.(?:jpe?g|png|webp)$", b, re.I)
+        if not mm or (pid and mm.group(1) != pid):
+            continue
+        res.append(u.split("?")[0])
+    return res
+
+
 PICKERS = {"goodroom": pick_goodroom, "ガレージ賃貸": pick_garage, "東京R不動産": pick_rtokyo,
            "REISM": pick_reism, "R-STORE": pick_rstore,
            "リノベ百貨店": pick_renodept, "東京スタイルCC": pick_tokyostyle,
-           "ジョイライフスタイル": pick_joy, "TPO": pick_tpo}
+           "ジョイライフスタイル": pick_joy, "TPO": pick_tpo,
+           "TATO DESIGN": pick_tato, "COCO-HOUSE": pick_cocohouse}
 
 
 def norm_key(u):
