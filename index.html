@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-tags="compact-2026" data-carousel="2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-ad-carousel="2026" data-tags="compact-2026" data-carousel="2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -195,9 +195,21 @@ details.tagbox[open] > summary::after { content: "–"; }
 .card.ad .photo img { object-fit: contain; padding: 1.2rem; }
 .card.ad .badge.site { background: transparent; color: var(--muted); font-family: var(--font-latin); font-style: italic; font-size: 0.8rem; letter-spacing: 0.1em; padding-left: 0; }
 .card.ad .caption { font-size: 0.86rem; }
-.card.ad { transition: opacity 0.45s ease; }
-.card.ad.ad-fading { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .card.ad { transition: none; } }
+/* 一覧の中の広告カード：商品を横にスワイプできるカルーセル */
+.card.ad .adcar { position: relative; }
+.card.ad .adsheets { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.card.ad .adsheets::-webkit-scrollbar { display: none; }
+.card.ad .adslide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; }
+.card.ad .adslide .photo { display: block; }
+.card.ad .adslide img { -webkit-user-drag: none; }
+.card.ad .cdots i { background: rgba(29,29,31,0.22); box-shadow: none; }
+.card.ad .cdots i.on { background: var(--ink); }
+.card.ad .ccount { background: rgba(29,29,31,0.55); }
+.card.ad .adcar { container-type: inline-size; }
+.card.ad .adcar .cdots { bottom: auto; top: calc(75cqw - 1.05rem); }
+.card.ad .adcar .ccount { bottom: auto; top: calc(75cqw - 2.1rem); }
+.card.ad .adcar .cnav { top: 37.5cqw; }
+.card.ad .adcar:hover .cnav { opacity: 1; }
 .more-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 3rem 0 0; }
 .more-wrap[hidden] { display: none; }
 .more-wrap .btn-pop { min-width: 12rem; }
@@ -677,7 +689,7 @@ function appendPage() {
   for (let i = pagePos; i < end; i++) {
     frag.appendChild(renderCard(pageShown[i], i));
     if (!state.compact && adProducts.length && (i + 1) % 12 === 0 && i + 1 < pageShown.length) {
-      frag.appendChild(adCard(adProducts[(pageAdK * 5 + 3) % adProducts.length]));
+      frag.appendChild(adCard(pageAdK));
       pageAdK += 1;
     }
   }
@@ -723,7 +735,7 @@ function shuffleInPlace(a) {
 
 /* ---- 広告の定期入れ替え（約30秒ごと。通信はしない） ---- */
 const AD_ROTATE_MS = 30000;
-const AD_FADE_MS = 450;
+const AD_SLIDES = 6; // 広告カード1枚あたりの商品数
 const visibleAdCards = new Set();
 let adCardObserver = null;
 function observeAdCard(card) {
@@ -737,44 +749,33 @@ function observeAdCard(card) {
   }
   adCardObserver.observe(card);
 }
-function fillAdCard(card, p) {
-  const ph = card.querySelector("a.photo");
-  ph.href = p.href;
-  ph.setAttribute("aria-label", p.name + "（広告）");
-  const badge = ph.querySelector(".badge");
-  ph.replaceChildren();
-  const holder = el("span", "adimg");
-  holder.style.cssText = "display:contents";
-  prodImage(p, ph, p.name);
-  if (badge) ph.appendChild(badge);
-  card.querySelector(".caption").textContent = p.name;
-  const meta = card.querySelector(".meta");
-  if (meta) meta.textContent = (p.note ? p.note + " ・ " : "") + "広告";
-  const out = card.querySelector("a.out");
-  if (out) out.href = p.href;
-  card.dataset.adIdx = String(adProducts.indexOf(p));
+function loadAdNear(sheets, withNext) {
+  const w = sheets.clientWidth || 1;
+  const k = Math.round(sheets.scrollLeft / w);
+  const idx = [k - 1, k, k + 1];
+  if (withNext) idx.push(k + 2);
+  for (const n of idx) {
+    const sl = sheets.children[(n + sheets.children.length) % sheets.children.length];
+    const im = sl && sl.querySelector("img[data-src]");
+    if (im) { im.src = im.dataset.src; delete im.dataset.src; }
+  }
 }
-function rotateAdCards() {
-  const n = adProducts.length;
-  if (n < 2) return;
-  const cards = [...document.querySelectorAll(".card.ad")];
-  const shown = new Set(cards.map((c) => Number(c.dataset.adIdx)));
-  for (const card of cards) {
-    if (!card.isConnected || !visibleAdCards.has(card) || card.matches(":hover")) continue;
-    // いま一覧に出ていない商品から選ぶ
-    let idx = Number(card.dataset.adIdx);
-    for (let t = 0; t < n; t++) {
-      idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
-      if (!shown.has(idx)) break;
-    }
-    shown.delete(Number(card.dataset.adIdx));
-    shown.add(idx);
-    const p = adProducts[idx];
-    card.classList.add("ad-fading");
-    setTimeout(() => {
-      if (card.isConnected) fillAdCard(card, p);
-      requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("ad-fading")));
-    }, AD_FADE_MS);
+/* 約30秒ごとに、見えている広告カードを1商品すすめる（操作直後・タブが裏のときは見送る） */
+function advanceAdCards() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const card of visibleAdCards) {
+    if (!card.isConnected) { visibleAdCards.delete(card); continue; }
+    const sheets = card.querySelector(".adsheets");
+    if (!sheets || sheets.children.length < 2) continue;
+    if (Date.now() - Number(card.dataset.touched || 0) < AD_ROTATE_MS) continue;
+    if (card.matches(":hover")) continue;
+    const w = sheets.clientWidth || 1;
+    const k = Math.round(sheets.scrollLeft / w);
+    const next = (k + 1) % sheets.children.length;
+    loadAdNear(sheets, true);
+    const im = sheets.children[next] && sheets.children[next].querySelector("img[data-src]");
+    if (im) { im.src = im.dataset.src; delete im.dataset.src; }
+    sheets.scrollTo({ left: next * w, behavior: reduce ? "auto" : "smooth" });
   }
 }
 
@@ -817,7 +818,7 @@ function rotateStrip() {
 function startAdRotation() {
   setInterval(() => {
     if (document.hidden) return;
-    rotateAdCards();
+    advanceAdCards();
     rotateStrip();
   }, AD_ROTATE_MS);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) stripTouchedAt = Math.min(stripTouchedAt, Date.now()); });
@@ -886,21 +887,70 @@ function renderAffiliate() {
   watchDeferredAff(strip);
   setupStripRotation(strip);
 }
-function adCard(p) {
+function adCard(k) {
+  const n = adProducts.length;
+  const count6 = Math.min(AD_SLIDES, n);
+  const picks = [];
+  for (let j = 0; j < count6; j++) picks.push(adProducts[(k * AD_SLIDES + j) % n]);
   const card = el("article", "card ad");
-  card.dataset.adIdx = String(adProducts.indexOf(p));
+  card.dataset.adIdx = String(k);
+  const car = el("div", "adcar");
+  const sheets = el("div", "adsheets");
+  sheets.setAttribute("aria-label", "広告の商品（横にスワイプ）");
+  picks.forEach((p, j) => {
+    const slide = el("div", "adslide");
+    slide.dataset.adProd = String(adProducts.indexOf(p));
+    const ph = prodLink(p, "photo");
+    ph.setAttribute("aria-label", p.name + "（広告）");
+    ph.draggable = false;
+    prodImage(p, ph, p.name);
+    if (j > 0) {
+      const im = ph.querySelector("img[src]");
+      if (im) { im.dataset.src = im.getAttribute("src"); im.removeAttribute("src"); }
+    }
+    ph.appendChild(el("span", "badge site", "広告"));
+    slide.appendChild(ph);
+    const body = el("div", "body");
+    body.appendChild(el("p", "caption", p.name));
+    if (p.note) body.appendChild(el("p", "meta", p.note + " ・ 広告"));
+    const out = prodLink(p, "out"); out.textContent = "Amazonで見る →";
+    body.appendChild(out);
+    slide.appendChild(body);
+    sheets.appendChild(slide);
+  });
+  car.appendChild(sheets);
+  const m = picks.length;
+  if (m > 1) {
+    const count = el("span", "ccount", "1 / " + m);
+    const dots = el("span", "cdots");
+    for (let j = 0; j < m; j++) dots.appendChild(el("i", j === 0 ? "on" : ""));
+    const prev = el("button", "cnav prev", "‹"), next = el("button", "cnav next", "›");
+    prev.type = next.type = "button"; prev.setAttribute("aria-label", "前の商品"); next.setAttribute("aria-label", "次の商品");
+    let cur = 0;
+    const update = () => {
+      const w = sheets.clientWidth || 1;
+      const q = Math.max(0, Math.min(m - 1, Math.round(sheets.scrollLeft / w)));
+      if (q === cur && count.dataset.init) return;
+      cur = q; count.dataset.init = "1";
+      count.textContent = (q + 1) + " / " + m;
+      [...dots.children].forEach((d, j) => d.classList.toggle("on", j === q));
+    };
+    let raf = 0;
+    sheets.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); loadAdNear(sheets); }); }, { passive: true });
+    const touch = () => { card.dataset.touched = String(Date.now()); loadAdNear(sheets, true); };
+    for (const ev of ["touchstart", "pointerdown", "wheel"]) sheets.addEventListener(ev, touch, { passive: true });
+    const go = (d) => {
+      touch();
+      const w = sheets.clientWidth || 1;
+      const q = Math.max(0, Math.min(m - 1, Math.round(sheets.scrollLeft / w) + d));
+      sheets.scrollTo({ left: q * w, behavior: "smooth" });
+    };
+    prev.addEventListener("click", (e) => { e.preventDefault(); go(-1); });
+    next.addEventListener("click", (e) => { e.preventDefault(); go(1); });
+    car.append(prev, next, count, dots);
+  }
+  card.appendChild(car);
   observeAdCard(card);
-  const ph = prodLink(p, "photo");
-  ph.setAttribute("aria-label", p.name + "（広告）");
-  prodImage(p, ph, p.name);
-  ph.appendChild(el("span", "badge site", "Sponsored"));
-  card.appendChild(ph);
-  const body = el("div", "body");
-  body.appendChild(el("p", "caption", p.name));
-  if (p.note) body.appendChild(el("p", "meta", p.note + " ・ 広告"));
-  const a = prodLink(p, "out"); a.textContent = "Amazonで見る →";
-  body.appendChild(a);
-  card.appendChild(body);
   return card;
 }
 function renderStats() {
