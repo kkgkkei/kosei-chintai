@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-ad-carousel="2026" data-tags="compact-2026" data-carousel="2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-ad-carousel="2026" data-ads-more="2026" data-tags="compact-2026" data-carousel="2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -191,6 +191,8 @@ details.tagbox[open] > summary::after { content: "–"; }
 .pname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.5rem; font-size: 0.76rem; font-weight: 700; line-height: 1.5; }
 .pnote { display: block; margin-top: 0.1rem; font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
 .prod:hover .pname { color: var(--accent); }
+.affiliate-bottom { margin-top: 3rem; }
+.affiliate-bottom[hidden] { display: none; }
 .card.ad .photo { background: #fff; border: 1px solid var(--line); }
 .card.ad .photo img { object-fit: contain; padding: 1.2rem; }
 .card.ad .badge.site { background: transparent; color: var(--muted); font-family: var(--font-latin); font-style: italic; font-size: 0.8rem; letter-spacing: 0.1em; padding-left: 0; }
@@ -319,6 +321,8 @@ details.tagbox[open] > summary::after { content: "–"; }
   <div id="more" class="more-wrap" hidden><button type="button" id="moreBtn" class="btn-pop">もっと見る</button><p id="moreInfo" class="more-info"></p></div>
 
   </main>
+
+  <section id="affiliateBottom" class="affiliate affiliate-bottom" aria-label="広告" hidden></section>
 
   <footer class="colophon">
     <div class="notice" role="note">
@@ -688,7 +692,7 @@ function appendPage() {
   const end = Math.min(pageShown.length, pagePos + PAGE);
   for (let i = pagePos; i < end; i++) {
     frag.appendChild(renderCard(pageShown[i], i));
-    if (!state.compact && adProducts.length && (i + 1) % 12 === 0 && i + 1 < pageShown.length) {
+    if (!state.compact && adProducts.length && (i + 1) % AD_EVERY === 0 && i + 1 < pageShown.length) {
       frag.appendChild(adCard(pageAdK));
       pageAdK += 1;
     }
@@ -736,6 +740,8 @@ function shuffleInPlace(a) {
 /* ---- 広告の定期入れ替え（約30秒ごと。通信はしない） ---- */
 const AD_ROTATE_MS = 30000;
 const AD_SLIDES = 6; // 広告カード1枚あたりの商品数
+const AD_STEP = 7; // 広告カード内で次の商品へ進む間隔（商品数39と互いに素）
+const AD_EVERY = 8; // 物件 AD_EVERY 件ごとに広告カードを1枚はさむ
 const visibleAdCards = new Set();
 let adCardObserver = null;
 function observeAdCard(card) {
@@ -781,21 +787,28 @@ function advanceAdCards() {
 
 /* 帯：先頭の商品を末尾へ回す。利用者が横スクロール中・操作直後は見送る */
 let stripEl = null, stripTouchedAt = 0, stripRotateTimer = 0;
+const stripEntries = []; // 上部・下部の帯。タイマーは startAdRotation の1本だけ
 function setupStripRotation(strip) {
-  stripEl = strip;
-  const touch = () => { stripTouchedAt = Date.now(); };
+  if (stripEl === null) stripEl = strip;
+  const entry = { strip, touchedAt: 0, timer: 0 };
+  stripEntries.push(entry);
+  const touch = () => { entry.touchedAt = Date.now(); };
   for (const ev of ["pointerdown", "touchstart", "wheel", "mouseenter", "focusin"]) strip.addEventListener(ev, touch, { passive: true });
   strip.parentElement.querySelectorAll(".aff-nav button").forEach((b) => b.addEventListener("click", touch));
 }
-function stripInView() {
-  if (!stripEl) return false;
-  const r = stripEl.getBoundingClientRect();
+function stripInView(target) {
+  const s = target || stripEl;
+  if (!s) return false;
+  const r = s.getBoundingClientRect();
   return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 }
 function rotateStrip() {
-  const strip = stripEl;
-  if (!strip || strip.children.length < 2 || !stripInView()) return;
-  if (Date.now() - stripTouchedAt < AD_ROTATE_MS) return;
+  for (const e of stripEntries) rotateOneStrip(e);
+}
+function rotateOneStrip(entry) {
+  const strip = entry.strip;
+  if (!strip || !strip.isConnected || strip.children.length < 2 || !stripInView(strip)) return;
+  if (Date.now() - entry.touchedAt < AD_ROTATE_MS) return;
   const first = strip.firstElementChild;
   const step = strip.children[1].offsetLeft - first.offsetLeft;
   if (!(step > 0)) return;
@@ -804,8 +817,8 @@ function rotateStrip() {
   strip.style.scrollSnapType = "none";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   strip.scrollTo({ left: before + step, behavior: reduce ? "auto" : "smooth" });
-  clearTimeout(stripRotateTimer);
-  stripRotateTimer = setTimeout(() => {
+  clearTimeout(entry.timer);
+  entry.timer = setTimeout(() => {
     // アニメーション中に利用者が動かしていたら、並べ替えはしない
     if (Math.abs(strip.scrollLeft - (before + step)) < 4 || strip.scrollLeft >= before + step - 4) {
       strip.appendChild(first);
@@ -821,7 +834,7 @@ function startAdRotation() {
     advanceAdCards();
     rotateStrip();
   }, AD_ROTATE_MS);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) stripTouchedAt = Math.min(stripTouchedAt, Date.now()); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) for (const e of stripEntries) e.touchedAt = Math.min(e.touchedAt, Date.now()); });
 }
 function prodLink(p, cls) {
   const a = el("a", cls);
@@ -830,13 +843,13 @@ function prodLink(p, cls) {
 }
 const deferredAff = [];
 let affObserver = null;
-function watchDeferredAff(strip) {
+function watchDeferredAff() {
   if (affObserver) affObserver.disconnect();
   const load = (im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
   if (!("IntersectionObserver" in window)) { deferredAff.forEach(load); return; }
   affObserver = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { load(e.target); affObserver.unobserve(e.target); }
-  }, { root: strip, rootMargin: "0px 300px" });
+  }, { rootMargin: "300px 300px" });
   deferredAff.forEach((im) => affObserver.observe(im));
 }
 function prodImage(p, holder, alt) {
@@ -851,9 +864,12 @@ function prodImage(p, holder, alt) {
   holder.appendChild(img);
 }
 function renderAffiliate() {
-  const root = document.getElementById("affiliate");
-  root.replaceChildren();
+  stripEntries.length = 0;
   deferredAff.length = 0;
+  const root = document.getElementById("affiliate");
+  const bottom = document.getElementById("affiliateBottom");
+  root.replaceChildren();
+  if (bottom) { bottom.replaceChildren(); bottom.hidden = true; }
   adProducts = (Array.isArray(affiliate.amazon) ? affiliate.amazon : [])
     .map((p, i) => ({ ...p, n: i + 1, href: p.url ? safeUrl(p.url) : amazonUrl(p.asin) }))
     .filter((p) => p.href && p.name);
@@ -884,14 +900,46 @@ function renderAffiliate() {
     li.appendChild(a); strip.appendChild(li);
   }
   root.append(head, strip);
-  watchDeferredAff(strip);
   setupStripRotation(strip);
+  // 一覧の最後にもう一段：上部とは違う並び（半分ずらした順）で見せる
+  if (bottom && adProducts.length > 1) {
+    const off = Math.floor(adProducts.length / 2);
+    const order = adProducts.slice(off).concat(adProducts.slice(0, off));
+    const head2 = el("div", "aff-head");
+    const h2 = el("h2", "", "賃貸ぐらしのおすすめアイテム");
+    h2.appendChild(el("small", "", "広告"));
+    const nav2 = el("div", "aff-nav");
+    const strip2 = el("ul", "strip");
+    strip2.setAttribute("aria-label", "おすすめアイテム（横にスクロール）");
+    for (const [label, dir] of [["‹", -1], ["›", 1]]) {
+      const b = el("button", "", label);
+      b.type = "button"; b.setAttribute("aria-label", dir < 0 ? "前へ" : "次へ");
+      b.addEventListener("click", () => strip2.scrollBy({ left: dir * Math.max(240, strip2.clientWidth * 0.8), behavior: "smooth" }));
+      nav2.appendChild(b);
+    }
+    head2.append(h2, nav2);
+    for (const p of order) {
+      const li = el("li"), a = prodLink(p, "prod");
+      const box = el("span", "pimg");
+      box.dataset.defer = "1";
+      prodImage(p, box, p.name);
+      a.appendChild(box);
+      a.appendChild(el("span", "pname", p.name));
+      if (p.note) a.appendChild(el("span", "pnote", p.note));
+      li.appendChild(a); strip2.appendChild(li);
+    }
+    bottom.append(head2, strip2);
+    bottom.hidden = false;
+    setupStripRotation(strip2);
+  }
+  watchDeferredAff();
 }
 function adCard(k) {
   const n = adProducts.length;
   const count6 = Math.min(AD_SLIDES, n);
   const picks = [];
-  for (let j = 0; j < count6; j++) picks.push(adProducts[(k * AD_SLIDES + j) % n]);
+  // 1枚目は広告カードごとに1商品ずつずらす（39枚までは先頭の商品がかぶらない）。中の商品は7つ飛ばしで重複を避ける
+  for (let j = 0; j < count6; j++) picks.push(adProducts[(k + j * AD_STEP) % n]);
   const card = el("article", "card ad");
   card.dataset.adIdx = String(k);
   const car = el("div", "adcar");
