@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-ad-carousel="2026" data-ads-more="2026" data-tags="compact-2026" data-carousel="2026">
+<html lang="ja" data-design="mode-2026" data-aff="strip-2026" data-aff-rotate="2026" data-ad-carousel="2026" data-ads-more="2026" data-tags="compact-2026" data-carousel="2026" data-plan="2026">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -139,6 +139,12 @@ details.tagbox[open] > summary::after { content: "–"; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: block; background: #eeece8; }
 .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* 間取り図は端を切らず全体を見せる */
+.slide.plan { background: #fff; }
+.slide.plan img { object-fit: contain; background: #fff; padding: 0.5rem; box-sizing: border-box; }
+.slide.plan .planlabel { position: absolute; left: 50%; top: 0.55rem; transform: translateX(-50%); padding: 0.02rem 0.5rem; background: rgba(255,255,255,0.92); border: 1px solid var(--line); color: var(--muted); border-radius: 2px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; pointer-events: none; }
+.list.compact .slide.plan img { padding: 0.3rem; }
+.list.compact .slide.plan .planlabel { top: 0.35rem; left: 0.35rem; transform: none; font-size: 0.62rem; }
 .cnav { position: absolute; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
 .cnav.prev { left: 0.5rem; } .cnav.next { right: 0.5rem; }
 .carousel:hover .cnav { opacity: 1; }
@@ -594,11 +600,20 @@ function photoList(r) {
   if (g && Array.isArray(g.images)) for (const p of g.images) if (typeof p === "string" && /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i.test(p) && !out.includes(p)) out.push(p);
   return out.slice(0, 5);
 }
+function planPath(r) {
+  const g = gallery[r.url];
+  const p = g && typeof g.plan === "string" ? g.plan : "";
+  return /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i.test(p) ? p : "";
+}
 function renderCarousel(it, href, text) {
   const r = it.raw;
   const wrap = el("div", "carousel photo");
   const slides = el("div", "slides");
-  const srcs = photoList(r);
+  const photos = photoList(r);
+  const plan = planPath(r);
+  // 間取り図は写真の最後（スワイプの末尾）に置く
+  const srcs = plan ? photos.concat([plan]) : photos;
+  const planAt = plan ? srcs.length - 1 : -1;
   if (!srcs.length) {
     const s0 = el(href ? "a" : "div", "slide");
     if (href) { s0.href = href; s0.target = "_blank"; s0.rel = "noopener noreferrer"; }
@@ -607,14 +622,17 @@ function renderCarousel(it, href, text) {
   }
   srcs.forEach((src, n) => {
     const s1 = el(href ? "a" : "div", "slide");
-    if (href) { s1.href = href; s1.target = "_blank"; s1.rel = "noopener noreferrer"; s1.setAttribute("aria-label", (r.title || "物件") + "の写真 " + (n + 1) + "/" + srcs.length + "（元ページを開く）"); }
+    const isPlan = n === planAt;
+    if (href) { s1.href = href; s1.target = "_blank"; s1.rel = "noopener noreferrer"; s1.setAttribute("aria-label", (isPlan ? (r.title || "物件") + "の間取り図" : (r.title || "物件") + "の写真 " + (n + 1) + "/" + photos.length) + "（元ページを開く）"); }
     s1.draggable = false;
     const img = new Image();
-    img.alt = n === 0 ? text : (r.title || "物件") + "の写真" + (n + 1);
+    if (isPlan) s1.classList.add("plan");
+    img.alt = isPlan ? (r.title || "物件") + "の間取り図" : n === 0 ? text : (r.title || "物件") + "の写真" + (n + 1);
     img.loading = "lazy"; img.decoding = "async"; img.width = 480; img.height = 360; img.draggable = false;
     if (n === 0) img.src = src; else img.dataset.src = src;
     img.addEventListener("error", () => { img.remove(); s1.appendChild(el("span", "nophoto", "写真なし")); });
     s1.appendChild(img);
+    if (isPlan) s1.appendChild(el("span", "planlabel", "間取り図"));
     slides.appendChild(s1);
   });
   wrap.appendChild(slides);

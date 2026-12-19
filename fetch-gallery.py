@@ -5,7 +5,13 @@
 - 取得は curl で1ページずつ、間隔をあけて行う。ログインやブロック回避はしない。
 - 追加写真は gallery/ に 480px 幅の JPEG で保存し、data/gallery.json に URL をキーとして記録する。
   （sync-data.sh は data/catalog.json と photos/ しか触らないので、ここに置けば毎日の同期で消えない）
+- 間取り図: 同じページ取得のついでに、元ページが間取り図として出している画像を最大1枚だけ探し、
+  gallery/<id>-plan.jpg に保存して data/gallery.json の該当エントリに "plan"（なければ null）と "plan_checked" を記録する。
+  すでに "plan_checked" があるエントリは再取得しない。
 使い方: python3 fetch-gallery.py [--limit N] [--delay 1.5]
+        python3 fetch-gallery.py --plans-only [--plans-date YYYY-MM-DD] [--limit N]
+          （--plans-only: 記録済みの物件のうち間取り図が未確認のものだけ、ページを1回ずつ取得して間取り図を足す。
+            --plans-date を付けると、その掲載日の物件だけが対象）
 """
 import argparse, hashlib, html, io, json, os, re, subprocess, sys, time, warnings
 warnings.filterwarnings("ignore", category=DeprecationWarning)
@@ -224,11 +230,181 @@ def looks_like_plan(im):
     return white > 0.55 and sat < 40
 
 
+# ============ 間取り図 ============
+PLAN_WIDTH = 960  # 文字が読めるように写真（480px）より大きめに保存
+
+
+def _abs(u, base):
+    return urljoin(base, html.unescape(u.strip())).replace("http://", "https://")
+
+
+def plan_rstore(page, url):
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*alt=["\']間取り図["\']', page)
+    return [_abs(m.group(1), url)] if m else []
+
+
+def plan_garage(page, url):
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*class=["\']floor_plan_map_img["\']', page)
+    return [_abs(m.group(1), url)] if m else []
+
+
+def plan_goodroom(page, url):
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>', page, re.S)
+    if not m:
+        return []
+    try:
+        d = json.loads(m.group(1))
+    except Exception:
+        return []
+    gal = d.get("props", {}).get("pageProps", {}).get("view", {}).get("gallery", [])
+    return [_abs(g["src"], url) for g in gal if isinstance(g, dict) and g.get("floorPlan") is True and g.get("src")][:1]
+
+
+def plan_renodept(page, url):
+    """リノベ百貨店: alt="図面" または alt に「間取り図」を含む画像（ふつう <ID>_1）"""
+    m = re.search(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*alt=["\'](?:図面|[^"\']*間取り図[^"\']*)["\']', page)
+    if not m:
+        return []
+    u = _abs(m.group(1), url)
+    return [u] if "/images/sell/" in u else []
+
+
+def plan_joy(page, url):
+    """ジョイライフスタイル: 詳細欄の #second_img（title/alt に「間取り」）のリンク先が原寸の間取り図"""
+    i = page.find('id="second_img"')
+    if i < 0:
+        return []
+    seg = page[i:i + 800]
+    m = re.search(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*title=["\'][^"\']*間取', seg)
+    if not m:
+        m = re.search(r'<a[^>]+href=["\']([^"\']+\.(?:jpe?g|png))["\']', seg, re.I)
+    return [_abs(m.group(1), url)] if m else []
+
+
+def plan_tpo(page, url):
+    """TPO: alt が「…の間取り」の画像（本文中）。「間取り別の空室一覧」にある他の部屋の図（…の間取り図）は使わない"""
+    for m in re.finditer(r'<img[^>]+>', page):
+        t = m.group(0)
+        alt = re.search(r'\salt=["\']([^"\']*)["\']', t)
+        src = re.search(r'\ssrc=["\']([^"\']+)["\']', t)
+        if alt and src and alt.group(1).strip().endswith("の間取り"):
+            return [_abs(src.group(1), url)]
+    return []
+
+
+def plan_tato(page, url):
+    hid = parse_qs(urlparse(url).query).get("houseno", [""])[0]
+    for m in re.finditer(r'<div class="slide([^"]*)"[^>]*style="background-image:\s*url\(([^)]+)\)', page):
+        if "layoutSlide" not in m.group(1):
+            continue
+        u = _abs(m.group(2).strip("'\""), url)
+        if hid and f"/room/img/up/{hid}/" not in urlparse(u).path:
+            continue
+        if os.path.basename(urlparse(u).path).startswith("thum_"):
+            continue
+        return [u]
+    return []
+
+
+def plan_rtokyo(page, url):
+    m = re.search(r'<img[^>]+class=["\'][^"\']*propertyInformationFloorImg[^"\']*["\'][^>]*src=["\']([^"\']+)["\']', page)
+    if not m:
+        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*class=["\'][^"\']*propertyInformationFloorImg', page)
+    return [_abs(m.group(1), url)] if m else []
+
+
+def plan_reism(page, url):
+    """REISM: 物件情報セクション（section_property-info）の画像が間取り図"""
+    i = page.find("section_property-info")
+    if i < 0:
+        return []
+    seg = page[i:i + 1500]
+    m = re.search(r'<img[^>]+(?:data-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp))["\']', seg, re.I)
+    return [_abs(m.group(1), url)] if m else []
+
+
+def plan_tokyostyle(page, url):
+    """東京スタイルCC: 本文の最後（物件情報ボックス c_box の直前）の画像が間取り図。
+    ファイル名が -0.jpg ならそれを優先し、候補は後ろから最大3枚返す（保存時に図面らしいか確かめる）"""
+    j = page.find("c_box intitle")
+    seg = page[:j] if j > 0 else page
+    imgs = []
+    for m in re.finditer(r'<img[^>]*\ssrc=["\'](https?://tokyo-style\.cc/wp-content/uploads/\d{4}/\d{2}/[^"\']+?\.(?:jpe?g|png))["\']', seg, re.I):
+        u = m.group(1)
+        if "/face/" not in u and u not in imgs:
+            imgs.append(u)
+    if not imgs:
+        return []
+    zero = [u for u in imgs if re.search(r"-0\.(?:jpe?g|png)$", u, re.I)]
+    rest = [u for u in reversed(imgs) if u not in zero]
+    return (zero[-1:] + rest)[:3]
+
+
+PLAN_PICKERS = {"R-STORE": plan_rstore, "ガレージ賃貸": plan_garage, "goodroom": plan_goodroom,
+                "リノベ百貨店": plan_renodept, "ジョイライフスタイル": plan_joy, "TPO": plan_tpo,
+                "TATO DESIGN": plan_tato, "東京R不動産": plan_rtokyo, "REISM": plan_reism,
+                "東京スタイルCC": plan_tokyostyle}
+
+
+def is_drawing(im):
+    """図面らしいか：明るい背景が多く、彩度が低い"""
+    sm = im.convert("RGB").resize((64, 48))
+    px = list(sm.getdata())
+    light = sum(1 for r, g, b in px if r > 200 and g > 200 and b > 200) / len(px)
+    sat = ImageStat.Stat(sm.convert("HSV")).mean[1]
+    return light > 0.45 and sat < 70
+
+
+def fetch_plan(site, page, url, base_id):
+    """間取り図を1枚保存してパスを返す。なければ None"""
+    pick = PLAN_PICKERS.get(site)
+    if not pick:
+        return None
+    cands = pick(page, url)
+    for n, u in enumerate(cands):
+        time.sleep(0.5)
+        c, data = curl(u, binary=True)
+        if c != 200 or len(data) < 1500:
+            continue
+        try:
+            im = Image.open(io.BytesIO(data)); im.load()
+        except Exception:
+            continue
+        if im.width < 150 or im.height < 150:
+            continue
+        if im.mode in ("RGBA", "LA", "P"):
+            im = im.convert("RGBA")
+            bg = Image.new("RGB", im.size, "white"); bg.paste(im, mask=im.split()[-1]); im = bg
+        else:
+            im = im.convert("RGB")
+        # 東京スタイルCCは印がないので、図面らしくない画像は飛ばして次の候補へ
+        if site == "東京スタイルCC" and not is_drawing(im):
+            continue
+        if im.width > PLAN_WIDTH:
+            im = im.resize((PLAN_WIDTH, max(1, round(im.height * PLAN_WIDTH / im.width))), Image.LANCZOS)
+        name = f"{GDIR}/{base_id}-plan.jpg"
+        im.save(name, "JPEG", quality=82, optimize=True, progressive=True)
+        return name
+    return None
+
+
+def base_id_of(item):
+    url = item["url"]
+    thumb = os.path.basename(str(item.get("image_thumb") or "")) or hashlib.md5(url.encode()).hexdigest()[:12] + ".jpg"
+    return os.path.splitext(thumb)[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--delay", type=float, default=1.5)
+    ap.add_argument("--plans-only", action="store_true")
+    ap.add_argument("--plans-date", default="")
     args = ap.parse_args()
+
+    if args.plans_only:
+        plans_only(args)
+        return
 
     cat = json.load(open("data/catalog.json"))
     gal = json.load(open(GJSON)) if os.path.exists(GJSON) else {}
@@ -294,6 +470,11 @@ def main():
                     im.save(name, "JPEG", quality=75, optimize=True, progressive=True)
                     entry["images"].append(name)
                 entry["status"] = "ok" if entry["images"] else ("no-extra-photos" if cands else "no-photos-found")
+                try:
+                    entry["plan"] = fetch_plan(site, page, url, base_id)
+                except Exception as e:
+                    print("  間取り図の取得でエラー:", url, e); entry["plan"] = None
+                entry["plan_checked"] = date.today().isoformat()
         gal[url] = entry
         stats[entry["status"]] = stats.get(entry["status"], 0) + 1
         if (idx + 1) % 10 == 0:
@@ -301,6 +482,46 @@ def main():
             print(f"  {idx + 1}/{len(todo)} {stats}")
     json.dump(gal, open(GJSON, "w"), ensure_ascii=False, indent=1)
     print("写真集め 完了:", stats)
+
+
+def plans_only(args):
+    cat = json.load(open("data/catalog.json"))
+    gal = json.load(open(GJSON))
+    os.makedirs(GDIR, exist_ok=True)
+    todo = []
+    for x in cat.get("listings", []):
+        url = x.get("url")
+        if not url or url not in gal or "plan_checked" in gal[url]:
+            continue
+        if args.plans_date and x.get("date") != args.plans_date:
+            continue
+        todo.append(x)
+    if args.limit:
+        todo = todo[: args.limit]
+    print(f"間取り図: 未確認 {len(todo)} 件")
+    got = 0
+    for idx, item in enumerate(todo):
+        url, site = item["url"], item.get("site", "")
+        if idx:
+            time.sleep(args.delay)
+        code, page = curl(url)
+        if code == 0 or code >= 400:
+            print(f"  取得できず（HTTP {code}）次回に回します:", url); continue
+        low = page.lower()
+        if (not og_image(page)) and ("captcha" in low or "access denied" in low):
+            print("  ブロックされているようなので次回に回します:", url); continue
+        try:
+            plan = fetch_plan(site, page, url, base_id_of(item))
+        except Exception as e:
+            print("  間取り図の取得でエラー:", url, e); continue
+        gal[url]["plan"] = plan
+        gal[url]["plan_checked"] = date.today().isoformat()
+        got += bool(plan)
+        print(f"  {site} {url} -> {plan or 'なし'}")
+        if (idx + 1) % 10 == 0:
+            json.dump(gal, open(GJSON, "w"), ensure_ascii=False, indent=1)
+    json.dump(gal, open(GJSON, "w"), ensure_ascii=False, indent=1)
+    print(f"間取り図 完了: {got}/{len(todo)} 件")
 
 
 if __name__ == "__main__":
