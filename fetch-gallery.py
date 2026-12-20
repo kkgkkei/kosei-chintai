@@ -394,6 +394,12 @@ def base_id_of(item):
     return os.path.splitext(thumb)[0]
 
 
+def is_external_manual(site, url):
+    """Threads の投稿など、写真・間取り図を手動で登録する物件かどうか"""
+    host = urlparse(url or "").netloc.lower()
+    return site == "Threads" or host == "threads.com" or host.endswith(".threads.com") or host == "threads.net" or host.endswith(".threads.net")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
@@ -417,6 +423,10 @@ def main():
     for idx, item in enumerate(todo):
         url, site = item["url"], item.get("site", "")
         pick = PICKERS.get(site)
+        if is_external_manual(site, url):
+            # Threads など、手動で登録する物件。ページを取りに行かず、記録もここでは作らない
+            # （記録がないまま残しておけば、あとで手動登録した内容を上書きしない）。
+            continue
         thumb = os.path.basename(str(item.get("image_thumb") or "")) or hashlib.md5(url.encode()).hexdigest()[:12] + ".jpg"
         base_id = os.path.splitext(thumb)[0]
         entry = {"images": [], "checked": date.today().isoformat()}
@@ -494,6 +504,8 @@ def plans_only(args):
         if not url or url not in gal or "plan_checked" in gal[url]:
             continue
         if args.plans_date and x.get("date") != args.plans_date:
+            continue
+        if is_external_manual(x.get("site", ""), url):
             continue
         todo.append(x)
     if args.limit:

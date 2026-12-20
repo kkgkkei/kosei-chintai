@@ -3404,5 +3404,48 @@
   "status": "ok",
   "plan": null,
   "plan_checked": "2026-12-20"
+ },
+ "https://www.threads.com/@ablaze_corporation/post/DhJ9xRHH3q-": {
+  "images": [
+   "gallery/p2c232e7b830b-2.jpg",
+   "gallery/p2c232e7b830b-3.jpg",
+   "gallery/p2c232e7b830b-4.jpg",
+   "gallery/p2c232e7b830b-5.jpg"
+  ],
+  "checked": "2026-12-20",
+  "status": "ok",
+  "plan": "gallery/p2c232e7b830b-plan.jpg",
+  "plan_checked": "2026-12-20"
+ },
+ "https://www.threads.com/@ablaze_corporation/post/DhH1wLmIZa2": {
+  "images": [
+   "gallery/p575cccc968d7-2.jpg",
+   "gallery/p575cccc968d7-3.jpg",
+   "gallery/p575cccc968d7-4.jpg",
+   "gallery/p575cccc968d7-5.jpg"
+  ],
+  "checked": "2026-12-20",
+  "status": "ok",
+  "plan": "gallery/p575cccc968d7-plan.jpg",
+  "plan_checked": "2026-12-20"
+ },
+ "https://www.threads.com/@ablaze_corporation/post/DhHegk7CCO4": {
+  "images": [
+   "gallery/p9c7ae81a6883-2.jpg",
+   "gallery/p9c7ae81a6883-3.jpg",
+   "gallery/p9c7ae81a6883-4.jpg",
+   "gallery/p9c7ae81a6883-5.jpg"
+  ],
+  "checked": "2026-12-20",
+  "status": "ok",
+  "plan": "gallery/p9c7ae81a6883-plan.jpg",
+  "plan_checked": "2026-12-20"
+ },
+ "https://www.threads.com/@oheya_sagashi_fudousan/post/DhJ8_UjGypS": {
+  "images": [],
+  "checked": "2026-12-20",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-20"
  }
 }

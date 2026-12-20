@@ -3,7 +3,7 @@
  "dates": [
   {
    "date": "2026-12-20",
-   "count": 13
+   "count": 17
   },
   {
    "date": "2026-12-19",
@@ -171,6 +171,74 @@
   }
  ],
  "listings": [
+  {
+   "date": "2026-12-20",
+   "site": "Threads",
+   "title": "アジールコート高円寺サウス",
+   "area": "東京都杉並区高円寺南2丁目",
+   "station": "新高円寺 徒歩5分",
+   "rent_total": 154000,
+   "rent_basis": "total",
+   "layout": "1DK",
+   "sqm": 25.6,
+   "url": "https://www.threads.com/@ablaze_corporation/post/DhJ9xRHH3q-",
+   "tags": [],
+   "checked_at": "2026-12-20",
+   "image": "asset:p2c232e7b830b.jpg",
+   "image_src": "",
+   "image_thumb": "p2c232e7b830b.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "site": "Threads",
+   "title": "LIBR GRANT 四谷三丁目",
+   "area": "東京都新宿区四谷4丁目",
+   "station": "四谷三丁目 徒歩3分",
+   "rent_total": 212000,
+   "rent_basis": "total",
+   "layout": "1LDK",
+   "sqm": 35.04,
+   "url": "https://www.threads.com/@ablaze_corporation/post/DhH1wLmIZa2",
+   "tags": [],
+   "checked_at": "2026-12-20",
+   "image": "asset:p575cccc968d7.jpg",
+   "image_src": "",
+   "image_thumb": "p575cccc968d7.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "site": "Threads",
+   "title": "アジールコート後楽園",
+   "area": "東京都文京区白山1丁目",
+   "station": "春日 徒歩7分",
+   "rent_total": 165000,
+   "rent_basis": "total",
+   "layout": "1DK",
+   "sqm": 27.6,
+   "url": "https://www.threads.com/@ablaze_corporation/post/DhHegk7CCO4",
+   "tags": [],
+   "checked_at": "2026-12-20",
+   "image": "asset:p9c7ae81a6883.jpg",
+   "image_src": "",
+   "image_thumb": "p9c7ae81a6883.jpg"
+  },
+  {
+   "date": "2026-12-20",
+   "site": "Threads",
+   "title": "渋谷区・外苑前 徒歩10分（No.026）",
+   "area": "東京都渋谷区",
+   "station": "外苑前 徒歩10分",
+   "rent_total": 162000,
+   "rent_basis": "total",
+   "layout": "1K",
+   "sqm": 23.09,
+   "url": "https://www.threads.com/@oheya_sagashi_fudousan/post/DhJ8_UjGypS",
+   "tags": [],
+   "checked_at": "2026-12-20",
+   "image": "asset:p08c45467a8e7.jpg",
+   "image_src": "",
+   "image_thumb": "p08c45467a8e7.jpg"
+  },
   {
    "date": "2026-12-20",
    "site": "東京R不動産",
