@@ -3937,5 +3937,125 @@
   "status": "ok",
   "plan": null,
   "plan_checked": "2026-12-23"
+ },
+ "https://www.r-store.jp/chintai/room/224649": {
+  "images": [
+   "gallery/p9b1bc70bf517-2.jpg",
+   "gallery/p9b1bc70bf517-3.jpg",
+   "gallery/p9b1bc70bf517-4.jpg",
+   "gallery/p9b1bc70bf517-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/p9b1bc70bf517-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001683491/": {
+  "images": [
+   "gallery/p618c179aae1f-2.jpg",
+   "gallery/p618c179aae1f-3.jpg",
+   "gallery/p618c179aae1f-4.jpg",
+   "gallery/p618c179aae1f-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001657063/": {
+  "images": [
+   "gallery/pb2352a187376-2.jpg",
+   "gallery/pb2352a187376-3.jpg",
+   "gallery/pb2352a187376-4.jpg",
+   "gallery/pb2352a187376-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/38037105/": {
+  "images": [
+   "gallery/p7322fcd5bf9c-2.jpg",
+   "gallery/p7322fcd5bf9c-3.jpg",
+   "gallery/p7322fcd5bf9c-4.jpg",
+   "gallery/p7322fcd5bf9c-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001737062/": {
+  "images": [
+   "gallery/p394914f746c0-2.jpg",
+   "gallery/p394914f746c0-3.jpg",
+   "gallery/p394914f746c0-4.jpg",
+   "gallery/p394914f746c0-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/p394914f746c0-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001706880/": {
+  "images": [
+   "gallery/p87be19845a7b-2.jpg",
+   "gallery/p87be19845a7b-3.jpg",
+   "gallery/p87be19845a7b-4.jpg",
+   "gallery/p87be19845a7b-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/p87be19845a7b-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.renov-depart.jp/detail/001/mm261222_4_702/": {
+  "images": [
+   "gallery/pd49a6afd51d8-2.jpg",
+   "gallery/pd49a6afd51d8-3.jpg",
+   "gallery/pd49a6afd51d8-4.jpg",
+   "gallery/pd49a6afd51d8-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/pd49a6afd51d8-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.renov-depart.jp/detail/001/mm261222_3_602/": {
+  "images": [
+   "gallery/pe5f8fb79b674-2.jpg",
+   "gallery/pe5f8fb79b674-3.jpg",
+   "gallery/pe5f8fb79b674-4.jpg",
+   "gallery/pe5f8fb79b674-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/pe5f8fb79b674-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.renov-depart.jp/detail/001/mm261222_2_501/": {
+  "images": [
+   "gallery/p402daf3de0d6-2.jpg",
+   "gallery/p402daf3de0d6-3.jpg",
+   "gallery/p402daf3de0d6-4.jpg",
+   "gallery/p402daf3de0d6-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/p402daf3de0d6-plan.jpg",
+  "plan_checked": "2026-12-24"
+ },
+ "https://www.renov-depart.jp/detail/001/mm261222_1_305/": {
+  "images": [
+   "gallery/p4054f2539556-2.jpg",
+   "gallery/p4054f2539556-3.jpg",
+   "gallery/p4054f2539556-4.jpg",
+   "gallery/p4054f2539556-5.jpg"
+  ],
+  "checked": "2026-12-24",
+  "status": "ok",
+  "plan": "gallery/p4054f2539556-plan.jpg",
+  "plan_checked": "2026-12-24"
  }
 }
