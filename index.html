@@ -278,6 +278,18 @@ details.tagbox[open] > summary::after { content: "–"; }
   .list.compact { grid-template-columns: repeat(5, 1fr); }
 }
 @media (min-width: 760px) { .taggroup { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.8rem; align-items: start; margin-top: 0.7rem; } .taggroup h3 { margin: 0.35rem 0 0; } }
+/* ---- 賃貸 / 購入 切り替え ---- */
+.modetabs { display: flex; gap: 0.2rem; margin-top: 1.6rem; border-bottom: 1px solid var(--ink); }
+.modetab { appearance: none; border: 0; background: transparent; padding: 0.55rem 1.5rem 0.6rem; margin-bottom: -1px; border-bottom: 3px solid transparent; font: inherit; font-size: 1rem; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); cursor: pointer; }
+.modetab small { margin-left: 0.45em; font-family: var(--font-latin); font-weight: 600; font-size: 0.85em; letter-spacing: 0.04em; color: var(--faint); }
+.modetab:hover { color: var(--ink); }
+.modetab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.modetab[aria-selected="true"] small { color: var(--accent); }
+.card .price { margin: 0 0 0.1rem; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1.3; }
+.card .price small { font-size: 0.7em; font-weight: 500; color: var(--muted); margin-left: 0.15em; }
+.list.compact .card .price { font-size: 1rem; }
+@media (max-width: 559px) { .modetabs { margin-top: 1.2rem; } .modetab { flex: 1 1 0; padding-inline: 0.6rem; } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -286,9 +298,14 @@ details.tagbox[open] > summary::after { content: "–"; }
   <header class="hero">
     <p class="kicker">Tokyo Unique Rentals — Photo Archive</p>
     <h1 class="logo">個性派賃貸</h1>
-    <p class="lede">東京R不動産・R-STORE・ガレージ賃貸・goodroom・REISM・リノベ百貨店・東京スタイルCC・ジョイライフスタイル・TPO・TATO DESIGN の物件を、写真でまるごと一覧。タグで好みの部屋をさがせます。</p>
+    <p class="lede" id="lede">東京R不動産・R-STORE・ガレージ賃貸・goodroom・REISM・リノベ百貨店・東京スタイルCC・ジョイライフスタイル・TPO・TATO DESIGN の物件を、写真でまるごと一覧。タグで好みの部屋をさがせます。</p>
     <div class="stats" id="stats" aria-live="polite"></div>
   </header>
+
+  <nav class="modetabs" role="tablist" aria-label="賃貸と購入の切り替え">
+    <button type="button" class="modetab" id="modeRent" role="tab" aria-selected="true" aria-controls="main">賃貸<small id="modeRentN"></small></button>
+    <button type="button" class="modetab" id="modeBuy" role="tab" aria-selected="false" aria-controls="main">購入<small id="modeBuyN"></small></button>
+  </nav>
 
   <section id="affiliate" class="affiliate" aria-label="広告" hidden></section>
 
@@ -431,11 +448,60 @@ function listingTags(item, newest) {
   if (newest && item.date && item.date >= newest) add("new", "新着（直近3日）");
   return tags;
 }
+const BUY_PRICE_BANDS = [
+  ["〜3000万円", 0, 3000], ["3000〜5000万円", 3000, 5000], ["5000〜8000万円", 5000, 8000],
+  ["8000万〜1億円", 8000, 10000], ["1億円〜", 10000, Infinity],
+];
+const BUY_AGE_BANDS = [["〜1979年", 0, 1980], ["1980〜1999年", 1980, 2000], ["2000年〜", 2000, Infinity]];
+const BUY_SITE_ORDER = ["cowcamo", "東京R不動産", "リノベる", "リノベ百貨店", "R-STORE", "ノムコム", "TPO"];
+function builtYear(b) { const m = /(\d{4})年/.exec(b || ""); return m ? Number(m[1]) : null; }
+/* 売買データの住所は「東京都新宿区…」のように都道府県から始まるので、都道府県を外してから区・市を取り出す */
+function buyWardOf(area) {
+  const a = String(area || "").replace(/^(東京都|神奈川県|埼玉県|千葉県)/, "");
+  const cw = a.match(/^([一-龯ぁ-んァ-ヶー]{1,6}?市)([一-龯]{1,4}?区)/);
+  if (cw) return cw[1] + cw[2];
+  const w = a.match(/^([一-龯]{1,5}?区)/);
+  if (w && TOKYO_WARDS.includes(w[1])) return w[1];
+  const c = a.match(/^([一-龯ぁ-んァ-ヶー]{1,6}?市)/);
+  if (c && CITY_PREF[c[1]]) return c[1];
+  return wardOf(area);
+}
+function buyTags(item) {
+  const tags = [];
+  const add = (cat, name) => { if (name && !tags.some((t) => t.cat === cat && t.name === name)) tags.push({ cat, name }); };
+  const ward = buyWardOf(item.area);
+  add("pref", prefOf(ward));
+  add("ward", ward);
+  if (typeof item.price_man === "number") {
+    const b = BUY_PRICE_BANDS.find(([, lo, hi]) => item.price_man >= lo && item.price_man < hi);
+    if (b) add("price", b[0]);
+  }
+  if (typeof item.sqm === "number") {
+    const b = SIZE_BANDS.find(([, lo, hi]) => item.sqm >= lo && item.sqm < hi);
+    if (b) add("size", b[0]);
+  }
+  if (item.layout) {
+    const lay = item.layout.trim();
+    add("layout", /^(1R|1K|ワンルーム|1K\/1R)$/.test(lay) ? "ワンルーム・1K" : lay);
+  }
+  const y = builtYear(item.built);
+  if (y != null) { const b = BUY_AGE_BANDS.find(([, lo, hi]) => y >= lo && y < hi); if (b) add("built", b[0]); }
+  const text = [item.title, item.desc, item.floor, ...(Array.isArray(item.tags) ? item.tags : [])].join(" ");
+  for (const [name, re] of FEATURES) if (re.test(text)) add("feat", name);
+  if (/最上階|テッペン/.test(item.title || "") || /最上階/.test(item.floor || "")) add("feat", "最上階");
+  if (item.site) add("site", item.site);
+  return tags;
+}
+
 function dayShift(iso, days) {
   const d = new Date(iso + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 }
+
+/* ============ 賃貸 / 購入 の切り替え ============ */
+let mode = "rent"; // "rent" | "buy"
+const isBuy = () => mode === "buy";
 
 /* ============ 状態 ============ */
 const state = { sel: new Set(), q: "", sort: "new", compact: false, expandWard: false, openCat: "" };
@@ -464,6 +530,7 @@ function rentBadge(it) {
 }
 function photoPath(it) {
   const img = typeof it.image === "string" ? it.image.trim() : "";
+  if (isBuy()) return /^buy-photos\/[A-Za-z0-9._-]+\.jpe?g$/i.test(img) ? img : "";
   if (/^(\.\/)?photos\//.test(img)) return img.replace(/^\.\//, "");
   const th = typeof it.image_thumb === "string" ? it.image_thumb.trim() : "";
   if (/^[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i.test(th)) return "photos/" + th;
@@ -481,13 +548,16 @@ async function loadJson(p) { const r = await fetch(p, { cache: "no-cache" }); if
 /* ============ URL ============ */
 function readUrl() {
   const p = new URLSearchParams(location.search);
+  mode = p.get("tab") === "buy" || /^#buy\b/.test(location.hash) ? "buy" : "rent";
   state.q = p.get("q") || "";
-  state.sort = ["new", "rent-asc", "rent-desc", "sqm-desc"].includes(p.get("sort")) ? p.get("sort") : "new";
+  state.sort = ["new", "rent-asc", "rent-desc", "sqm-desc", "built-desc"].includes(p.get("sort")) ? p.get("sort") : "new";
+  if (!isBuy() && state.sort === "built-desc") state.sort = "new";
   state.compact = p.get("view") === "photo";
   for (const t of (p.get("tags") || "").split(",")) if (t.includes(":")) state.sel.add(t);
 }
 function writeUrl() {
   const p = new URLSearchParams();
+  if (isBuy()) p.set("tab", "buy");
   if (state.sel.size) p.set("tags", [...state.sel].join(","));
   if (state.q) p.set("q", state.q);
   if (state.sort !== "new") p.set("sort", state.sort);
@@ -503,7 +573,7 @@ function matches(it) {
   for (const ks of byCat.values()) if (!ks.some((k) => it.keys.has(k))) return false; // 同じ種類はOR、違う種類はAND
   const q = state.q.trim().toLowerCase();
   if (q) {
-    const hay = [it.raw.title, it.raw.area, it.raw.station, it.raw.site, it.raw.layout, ...it.tags.map((t) => t.name)].join(" ").toLowerCase();
+    const hay = [it.raw.title, it.raw.area, it.raw.station, it.raw.site, it.raw.layout, it.raw.building, it.raw.built, it.raw.desc, ...it.tags.map((t) => t.name)].join(" ").toLowerCase();
     if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
   return true;
@@ -511,9 +581,12 @@ function matches(it) {
 function sorted(list) {
   const a = [...list];
   const num = (v, dir) => (v == null ? Infinity : dir * v);
-  if (state.sort === "rent-asc") a.sort((x, y) => num(x.raw.rent_total, 1) - num(y.raw.rent_total, 1) || x.idx - y.idx);
-  else if (state.sort === "rent-desc") a.sort((x, y) => num(x.raw.rent_total, -1) - num(y.raw.rent_total, -1) || x.idx - y.idx);
+  const priceOf = (r) => (isBuy() ? r.price_man : r.rent_total);
+  if (state.sort === "rent-asc") a.sort((x, y) => num(priceOf(x.raw), 1) - num(priceOf(y.raw), 1) || x.idx - y.idx);
+  else if (state.sort === "rent-desc") a.sort((x, y) => num(priceOf(x.raw), -1) - num(priceOf(y.raw), -1) || x.idx - y.idx);
   else if (state.sort === "sqm-desc") a.sort((x, y) => num(x.raw.sqm, -1) - num(y.raw.sqm, -1) || x.idx - y.idx);
+  else if (isBuy() && state.sort === "built-desc") a.sort((x, y) => num(builtYear(x.raw.built), -1) - num(builtYear(y.raw.built), -1) || x.idx - y.idx);
+  else if (isBuy()) a.sort((x, y) => x.idx - y.idx);
   else a.sort((x, y) => (y.raw.date || "").localeCompare(x.raw.date || "") || x.idx - y.idx);
   return a;
 }
@@ -533,10 +606,20 @@ function chip(cat, name, opts = {}) {
 }
 function orderedNames(cat) {
   const names = [...tagIndex.keys()].filter((k) => k.startsWith(cat + ":")).map((k) => k.slice(cat.length + 1));
-  const fixed = cat === "rent" ? RENT_BANDS.map((b) => b[0]) : cat === "size" ? SIZE_BANDS.map((b) => b[0]) : cat === "site" ? SITE_ORDER : null;
+  const fixed = cat === "rent" ? RENT_BANDS.map((b) => b[0]) : cat === "price" ? BUY_PRICE_BANDS.map((b) => b[0]) : cat === "built" ? BUY_AGE_BANDS.map((b) => b[0]) : cat === "size" ? SIZE_BANDS.map((b) => b[0]) : cat === "site" ? (isBuy() ? BUY_SITE_ORDER : SITE_ORDER) : null;
   if (fixed) return names.sort((a, b) => (fixed.indexOf(a) < 0 ? 99 : fixed.indexOf(a)) - (fixed.indexOf(b) < 0 ? 99 : fixed.indexOf(b)));
   return names.sort((a, b) => tagIndex.get(key(cat, b)) - tagIndex.get(key(cat, a)) || a.localeCompare(b, "ja"));
 }
+const BUY_TAB_DEFS = [
+  { id: "area", label: "エリア", cats: ["pref", "ward"] },
+  { id: "price", label: "価格", cats: ["price"] },
+  { id: "size", label: "広さ", cats: ["size"] },
+  { id: "layout", label: "間取り", cats: ["layout"] },
+  { id: "built", label: "築年", cats: ["built"] },
+  { id: "feat", label: "こだわり", cats: ["feat"] },
+  { id: "site", label: "サイト", cats: ["site"] },
+];
+const tabDefs = () => (isBuy() ? BUY_TAB_DEFS : TAB_DEFS);
 const TAB_DEFS = [
   { id: "new", label: "新着", cats: ["new"] },
   { id: "area", label: "エリア", cats: ["pref", "ward"] },
@@ -550,7 +633,7 @@ function selectedCount(cats) { let n = 0; for (const k of state.sel) if (cats.in
 function renderCatTabs() {
   const root = document.getElementById("cattabs");
   root.replaceChildren();
-  for (const t of TAB_DEFS) {
+  for (const t of tabDefs()) {
     if (!t.cats.some((c) => orderedNames(c).length)) continue;
     const b = el("button", "cattab", t.label);
     b.type = "button";
@@ -564,7 +647,7 @@ function renderCatTabs() {
 function renderTagLine() {
   const line = document.getElementById("tagline");
   line.replaceChildren();
-  const t = TAB_DEFS.find((x) => x.id === state.openCat);
+  const t = tabDefs().find((x) => x.id === state.openCat);
   if (!t) { line.hidden = true; return; }
   line.hidden = false;
   let first = true;
@@ -597,13 +680,14 @@ function photoList(r) {
   const first = photoPath(r);
   if (first) out.push(first);
   const g = gallery[r.url];
-  if (g && Array.isArray(g.images)) for (const p of g.images) if (typeof p === "string" && /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i.test(p) && !out.includes(p)) out.push(p);
-  return out.slice(0, 5);
+  const ok = isBuy() ? /^buy-photos\/[A-Za-z0-9._-]+\.jpe?g$/i : /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i;
+  if (g && Array.isArray(g.images)) for (const p of g.images) if (typeof p === "string" && ok.test(p) && !out.includes(p)) out.push(p);
+  return out.slice(0, isBuy() ? 6 : 5);
 }
 function planPath(r) {
   const g = gallery[r.url];
   const p = g && typeof g.plan === "string" ? g.plan : "";
-  return /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i.test(p) ? p : "";
+  return (isBuy() ? /^buy-photos\/[A-Za-z0-9._-]+\.jpe?g$/i : /^gallery\/[A-Za-z0-9._-]+\.jpe?g$/i).test(p) ? p : "";
 }
 function renderCarousel(it, href, text) {
   const r = it.raw;
@@ -638,7 +722,7 @@ function renderCarousel(it, href, text) {
   wrap.appendChild(slides);
   if (r.site) wrap.appendChild(el("span", "badge site", r.site));
   if (it.keys.has(key("new", "新着（直近3日）"))) wrap.appendChild(el("span", "badge new", "NEW"));
-  const rb = rentBadge(r);
+  const rb = isBuy() ? priceText(r) : rentBadge(r);
   if (rb) wrap.appendChild(el("span", "badge rent", rb));
   if (srcs.length > 1) {
     const count = el("span", "ccount", "1 / " + srcs.length);
@@ -682,7 +766,16 @@ function renderCarousel(it, href, text) {
   }
   return wrap;
 }
+function priceText(it) {
+  if (typeof it.price_man !== "number") return "";
+  return yen(it.price_man) + "万円";
+}
+function buyCaption(it) {
+  const where = (it.area || "") + (it.station ? "（" + it.station + "）" : "");
+  return [where || "場所の記載なし", it.sqm != null ? it.sqm + "㎡" : "", it.layout || ""].filter(Boolean).join("・");
+}
 function renderCard(it, i) {
+  if (isBuy()) return renderBuyCard(it, i);
   const r = it.raw, href = safeUrl(r.url), text = caption(r);
   const card = el("article", "card");
   card.appendChild(renderCarousel(it, href, text));
@@ -696,6 +789,28 @@ function renderCard(it, i) {
   body.appendChild(el("p", "meta", [md(r.date) + " 掲載", r.layout ? "間取り " + r.layout : "", md(r.checked_at) ? md(r.checked_at) + "時点で掲載中" : ""].filter(Boolean).join(" ・ ")));
   const chips = el("div", "chips");
   for (const t of it.tags) if (["feat", "ward", "rent"].includes(t.cat)) chips.appendChild(chip(t.cat, t.name));
+  body.appendChild(chips);
+  if (href) { const a = el("a", "out", "元ページを見る →"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; body.appendChild(a); }
+  card.appendChild(body);
+  return card;
+}
+function renderBuyCard(it, i) {
+  const r = it.raw, href = safeUrl(r.url), text = buyCaption(r);
+  const card = el("article", "card");
+  card.appendChild(renderCarousel(it, href, (r.title || "物件") + "・" + text));
+  const body = el("div", "body");
+  body.appendChild(el("p", "price", priceText(r) || "価格の記載なし"));
+  body.appendChild(el("p", "caption", text));
+  const h = el("h3");
+  if (href) { const a = el("a", "", r.title || "物件名の記載なし"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; h.appendChild(a); }
+  else h.textContent = r.title || "物件名の記載なし";
+  body.appendChild(h);
+  const fees = [];
+  if (typeof r.mgmt_fee === "number") fees.push("管理費 " + yen(r.mgmt_fee) + "円");
+  if (typeof r.repair_fund === "number") fees.push("修繕積立金 " + yen(r.repair_fund) + "円");
+  body.appendChild(el("p", "meta", [r.built ? "築 " + r.built : "", r.floor || "", ...fees].filter(Boolean).join(" ・ ")));
+  const chips = el("div", "chips");
+  for (const t of it.tags) if (["feat", "ward", "price"].includes(t.cat)) chips.appendChild(chip(t.cat, t.name));
   body.appendChild(chips);
   if (href) { const a = el("a", "out", "元ページを見る →"); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; body.appendChild(a); }
   card.appendChild(body);
@@ -728,7 +843,7 @@ function updateMore() {
 function renderList() {
   pageShown = sorted(items.filter(matches));
   document.getElementById("count").textContent = String(pageShown.length);
-  document.getElementById("heading").textContent = state.sel.size || state.q ? "さがした物件" : "ぜんぶの物件";
+  document.getElementById("heading").textContent = state.sel.size || state.q ? "さがした物件" : isBuy() ? "購入できる物件" : "ぜんぶの物件";
   const list = document.getElementById("list");
   list.classList.toggle("compact", state.compact);
   list.replaceChildren();
@@ -1025,8 +1140,40 @@ function renderStats() {
   const sites = new Set(items.map((i) => i.raw.site).filter(Boolean)).size;
   const wards = [...tagIndex.keys()].filter((k) => k.startsWith("ward:")).length;
   const mk = (n, label) => { const d = el("span", "stat"); const b = el("b", "", String(n)); d.append(b, " " + label); return d; };
-  s.append(mk(items.length, "件の物件"), mk(wards, "つの区・市"), mk(sites, "サイト"), mk(tagIndex.size, "種類のタグ"));
+  s.append(mk(items.length, isBuy() ? "件の購入物件" : "件の物件"), mk(wards, "つの区・市"), mk(sites, "サイト"), mk(tagIndex.size, "種類のタグ"));
 }
+const RENT_SORTS = [["new", "新着順（新しい順）"], ["rent-asc", "家賃が安い順"], ["rent-desc", "家賃が高い順"], ["sqm-desc", "広い順"]];
+const BUY_SORTS = [["new", "おすすめ順"], ["rent-asc", "価格が安い順"], ["rent-desc", "価格が高い順"], ["sqm-desc", "広い順"], ["built-desc", "築年が新しい順"]];
+const BUY_LEDE = "cowcamo・東京R不動産・リノベる・リノベ百貨店・R-STORE・ノムコム・TPO の売買物件を、写真でまるごと一覧。リノベ済みやヴィンテージなど、雰囲気のある住まいを価格・エリア・タグでさがせます。";
+const RENT_LEDE_SAVED = { value: "" };
+const saved = {};
+let rentItems = [], buyItems = [], rentGallery = {}, buyGallery = {}, rentTagIndex = new Map(), buyTagIndex = new Map();
+function applyModeChrome() {
+  document.getElementById("modeRent").setAttribute("aria-selected", String(!isBuy()));
+  document.getElementById("modeBuy").setAttribute("aria-selected", String(isBuy()));
+  const sel = document.getElementById("sort");
+  const opts = isBuy() ? BUY_SORTS : RENT_SORTS;
+  sel.replaceChildren(...opts.map(([v, t]) => { const o = el("option", "", t); o.value = v; return o; }));
+  const lede = document.getElementById("lede");
+  if (!RENT_LEDE_SAVED.value) RENT_LEDE_SAVED.value = lede.textContent;
+  lede.textContent = isBuy() ? BUY_LEDE : RENT_LEDE_SAVED.value;
+  document.getElementById("modeRentN").textContent = rentItems.length ? String(rentItems.length) : "";
+  document.getElementById("modeBuyN").textContent = buyItems.length ? String(buyItems.length) : "";
+}
+function setMode(next) {
+  if (next === mode) return;
+  saved[mode] = { sel: state.sel, q: state.q, sort: state.sort, openCat: state.openCat };
+  mode = next;
+  const prev = saved[mode] || { sel: new Set(), q: "", sort: "new", openCat: "" };
+  state.sel = prev.sel; state.q = prev.q; state.sort = prev.sort; state.openCat = prev.openCat;
+  if (isBuy()) { items = buyItems; gallery = buyGallery; tagIndex = buyTagIndex; }
+  else { items = rentItems; gallery = rentGallery; tagIndex = rentTagIndex; }
+  applyModeChrome();
+  renderStats();
+  render();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
 function renderControls() {
   document.getElementById("q").value = state.q;
   document.getElementById("sort").value = state.sort;
@@ -1047,12 +1194,25 @@ function bind() {
   document.getElementById("compact").addEventListener("click", () => { state.compact = !state.compact; render(); });
   document.getElementById("clear").addEventListener("click", () => { state.sel.clear(); state.q = ""; state.sort = "new"; state.openCat = ""; render(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.openCat) { state.openCat = ""; render(); } });
+  document.getElementById("modeRent").addEventListener("click", () => setMode("rent"));
+  document.getElementById("modeBuy").addEventListener("click", () => setMode("buy"));
+  window.addEventListener("hashchange", () => { if (/^#buy\b/.test(location.hash)) setMode("buy"); });
 }
 
 async function main() {
   readUrl();
   bind();
-  const [cat, aff, gal] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json"), loadJson("data/gallery.json")]);
+  const [cat, aff, gal, bcat, bgal] = await Promise.allSettled([loadJson("data/catalog.json"), loadJson("data/affiliate.json"), loadJson("data/gallery.json"), loadJson("data/buy-catalog.json"), loadJson("data/buy-gallery.json")]);
+  if (bgal.status === "fulfilled" && bgal.value && typeof bgal.value === "object") buyGallery = bgal.value;
+  if (bcat.status === "fulfilled" && bcat.value && Array.isArray(bcat.value.listings)) {
+    buyItems = bcat.value.listings.map((raw, idx) => {
+      const tags = buyTags(raw);
+      return { raw, idx, tags, keys: new Set(tags.map((t) => key(t.cat, t.name))) };
+    });
+    buyTagIndex = new Map();
+    for (const it of buyItems) for (const k of it.keys) buyTagIndex.set(k, (buyTagIndex.get(k) || 0) + 1);
+  }
+  if (!buyItems.length) document.getElementById("modeBuy").hidden = true;
   if (aff.status === "fulfilled" && aff.value) affiliate = aff.value;
   if (gal.status === "fulfilled" && gal.value && typeof gal.value === "object") gallery = gal.value;
   if (cat.status !== "fulfilled" || !cat.value || !Array.isArray(cat.value.listings)) {
@@ -1071,8 +1231,14 @@ async function main() {
   for (const it of items) for (const k of it.keys) tagIndex.set(k, (tagIndex.get(k) || 0) + 1);
   const stamp = md(catalog.checked_at);
   if (stamp) document.getElementById("asof").textContent = stamp + "時点で、元ページが掲載中と確認できた物件だけを表示しています。家賃・空室・条件の最新は、各元ページで確認してください。";
+  rentItems = items;
+  rentGallery = gallery;
+  rentTagIndex = tagIndex;
+  if (isBuy() && buyItems.length) { items = buyItems; gallery = buyGallery; tagIndex = buyTagIndex; }
+  else mode = "rent";
   setupMore();
   startAdRotation();
+  applyModeChrome();
   renderStats();
   renderAffiliate();
   render();
