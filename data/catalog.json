@@ -2,6 +2,10 @@
   "site_name": "個性派賃貸の新着まとめ",
   "dates": [
     {
+      "date": "2026-12-29",
+      "count": 8
+    },
+    {
       "date": "2026-12-28",
       "count": 12
     },
@@ -203,6 +207,142 @@
     }
   ],
   "listings": [
+    {
+      "date": "2026-12-29",
+      "site": "R-STORE",
+      "title": "池ノ上 受賞顔のワンルーム 404号室",
+      "area": "東京都世田谷区三宿２丁目２５－１５",
+      "station": "池ノ上 徒歩10分",
+      "rent_total": 155000,
+      "rent_basis": "total",
+      "layout": "1K",
+      "sqm": 22.61,
+      "url": "https://www.r-store.jp/chintai/room/224913",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://cf.r-store.jp/photo/roominfo/photo/building/243108/243108_01_size6.webp",
+      "image_thumb": "p373433205ded.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "R-STORE",
+      "title": "阿佐ケ谷 仕切るのそこですか 0101号室",
+      "area": "東京都杉並区阿佐谷北２丁目１２－１９",
+      "station": "阿佐ケ谷 徒歩2分",
+      "rent_total": 186000,
+      "rent_basis": "total",
+      "layout": "1LDK",
+      "sqm": 32.51,
+      "url": "https://www.r-store.jp/chintai/room/225035",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://cf.r-store.jp/photo/roominfo/photo/building/243230/243230_01_size6.webp",
+      "image_thumb": "pac07e204bc14.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "東京R不動産",
+      "title": "みんなの小さな宇宙",
+      "area": "横浜市西区西戸部町",
+      "station": "西横浜 徒歩16分",
+      "rent_total": 72000,
+      "rent_basis": "total",
+      "layout": "",
+      "sqm": 22,
+      "url": "https://www.realtokyoestate.co.jp/estate.php?n=27665",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://assets.realtokyoestate.co.jp/tokyo/estate/17227_1677819530_8_ORIG.jpg",
+      "image_thumb": "p9e07c9f5b4c8.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "goodroom",
+      "title": "ブルーと、銭湯帰り",
+      "area": "東京都大田区東矢口３丁目3－10",
+      "station": "蓮沼 徒歩2分",
+      "rent_total": 72000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 16.6,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1000552236/",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1000552236/174253_13.jpg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "pa86f170403c5.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "goodroom",
+      "title": "TOMOS こんなの待ってた",
+      "area": "東京都板橋区成増1-10-15",
+      "station": "地下鉄成増 徒歩5分",
+      "rent_total": 95000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 24.51,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1000064982/",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1000064982/f99a557d-6abe-4958-be4a-34ec5191ee20.jpg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p143ecd8e7a57.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "goodroom",
+      "title": "街のなかの山小屋",
+      "area": "東京都大田区西蒲田5丁目14-1",
+      "station": "蒲田 徒歩5分",
+      "rent_total": 85000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 17.39,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001025906/",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001025906/813162_009880_0003_14.jpg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p9b00c2b98c31.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "goodroom",
+      "title": "お洒落ばんちょう！",
+      "area": "神奈川県川崎市中原区中丸子３６１ー１",
+      "station": "向河原 徒歩9分",
+      "rent_total": 197000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 52.12,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1000016229/",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1000016229/rm20160918205518-9580657de80a67c3b0.jpg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p27c9ff1aaaae.jpg"
+    },
+    {
+      "date": "2026-12-29",
+      "site": "goodroom",
+      "title": "ひとりの時間も大事だから",
+      "area": "東京都北区赤羽南１－５－４",
+      "station": "赤羽 徒歩2分",
+      "rent_total": 123000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 11.21,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001737419/",
+      "tags": [],
+      "checked_at": "2026-12-29",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001737419/7b2e6916-3541-4c93-9ea5-6bf5c13ea55c.jpeg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p8e651a28e5e5.jpg"
+    },
     {
       "date": "2026-12-28",
       "site": "ガレージ賃貸",
@@ -8047,5 +8187,5 @@
       "image_thumb": "14075a8b43d3.jpg"
     }
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
 }

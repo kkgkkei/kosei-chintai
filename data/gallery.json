@@ -4725,5 +4725,101 @@
   "status": "ok",
   "plan": null,
   "plan_checked": "2026-12-28"
+ },
+ "https://www.r-store.jp/chintai/room/224913": {
+  "images": [
+   "gallery/p373433205ded-2.jpg",
+   "gallery/p373433205ded-3.jpg",
+   "gallery/p373433205ded-4.jpg",
+   "gallery/p373433205ded-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": "gallery/p373433205ded-plan.jpg",
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.r-store.jp/chintai/room/225035": {
+  "images": [
+   "gallery/pac07e204bc14-2.jpg",
+   "gallery/pac07e204bc14-3.jpg",
+   "gallery/pac07e204bc14-4.jpg",
+   "gallery/pac07e204bc14-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": "gallery/pac07e204bc14-plan.jpg",
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=27665": {
+  "images": [
+   "gallery/p9e07c9f5b4c8-2.jpg",
+   "gallery/p9e07c9f5b4c8-3.jpg",
+   "gallery/p9e07c9f5b4c8-4.jpg",
+   "gallery/p9e07c9f5b4c8-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": "gallery/p9e07c9f5b4c8-plan.jpg",
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1000552236/": {
+  "images": [
+   "gallery/pa86f170403c5-2.jpg",
+   "gallery/pa86f170403c5-3.jpg",
+   "gallery/pa86f170403c5-4.jpg",
+   "gallery/pa86f170403c5-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": "gallery/pa86f170403c5-plan.jpg",
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1000064982/": {
+  "images": [
+   "gallery/p143ecd8e7a57-2.jpg",
+   "gallery/p143ecd8e7a57-3.jpg",
+   "gallery/p143ecd8e7a57-4.jpg",
+   "gallery/p143ecd8e7a57-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001025906/": {
+  "images": [
+   "gallery/p9b00c2b98c31-2.jpg",
+   "gallery/p9b00c2b98c31-3.jpg",
+   "gallery/p9b00c2b98c31-4.jpg",
+   "gallery/p9b00c2b98c31-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": "gallery/p9b00c2b98c31-plan.jpg",
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1000016229/": {
+  "images": [
+   "gallery/p27c9ff1aaaae-2.jpg",
+   "gallery/p27c9ff1aaaae-3.jpg",
+   "gallery/p27c9ff1aaaae-4.jpg",
+   "gallery/p27c9ff1aaaae-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-29"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001737419/": {
+  "images": [
+   "gallery/p8e651a28e5e5-2.jpg",
+   "gallery/p8e651a28e5e5-3.jpg",
+   "gallery/p8e651a28e5e5-4.jpg",
+   "gallery/p8e651a28e5e5-5.jpg"
+  ],
+  "checked": "2026-12-29",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2026-12-29"
  }
 }
