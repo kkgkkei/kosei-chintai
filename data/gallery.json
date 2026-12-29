@@ -4821,5 +4821,41 @@
   "status": "ok",
   "plan": null,
   "plan_checked": "2026-12-29"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=28358": {
+  "images": [
+   "gallery/pef3c62d2c667-2.jpg",
+   "gallery/pef3c62d2c667-3.jpg",
+   "gallery/pef3c62d2c667-4.jpg",
+   "gallery/pef3c62d2c667-5.jpg"
+  ],
+  "checked": "2026-12-30",
+  "status": "ok",
+  "plan": "gallery/pef3c62d2c667-plan.jpg",
+  "plan_checked": "2026-12-30"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=28357": {
+  "images": [
+   "gallery/p465486b687c0-2.jpg",
+   "gallery/p465486b687c0-3.jpg",
+   "gallery/p465486b687c0-4.jpg",
+   "gallery/p465486b687c0-5.jpg"
+  ],
+  "checked": "2026-12-30",
+  "status": "ok",
+  "plan": "gallery/p465486b687c0-plan.jpg",
+  "plan_checked": "2026-12-30"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=28342": {
+  "images": [
+   "gallery/p605e0e3e6904-2.jpg",
+   "gallery/p605e0e3e6904-3.jpg",
+   "gallery/p605e0e3e6904-4.jpg",
+   "gallery/p605e0e3e6904-5.jpg"
+  ],
+  "checked": "2026-12-30",
+  "status": "ok",
+  "plan": "gallery/p605e0e3e6904-plan.jpg",
+  "plan_checked": "2026-12-30"
  }
 }
