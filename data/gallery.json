@@ -4857,5 +4857,17 @@
   "status": "ok",
   "plan": "gallery/p605e0e3e6904-plan.jpg",
   "plan_checked": "2026-12-30"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001546189/": {
+  "images": [
+   "gallery/p00e8fdd42a17-2.jpg",
+   "gallery/p00e8fdd42a17-3.jpg",
+   "gallery/p00e8fdd42a17-4.jpg",
+   "gallery/p00e8fdd42a17-5.jpg"
+  ],
+  "checked": "2026-12-31",
+  "status": "ok",
+  "plan": "gallery/p00e8fdd42a17-plan.jpg",
+  "plan_checked": "2026-12-31"
  }
 }

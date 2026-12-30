@@ -2,6 +2,10 @@
   "site_name": "個性派賃貸の新着まとめ",
   "dates": [
     {
+      "date": "2026-12-31",
+      "count": 1
+    },
+    {
       "date": "2026-12-30",
       "count": 3
     },
@@ -211,6 +215,23 @@
     }
   ],
   "listings": [
+    {
+      "date": "2026-12-31",
+      "site": "goodroom",
+      "title": "旅館のようなひとときを",
+      "area": "東京都杉並区成田西１丁目16-14",
+      "station": "浜田山 徒歩11分",
+      "rent_total": 210000,
+      "rent_basis": "total",
+      "layout": "2LDK",
+      "sqm": 69,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001546189/",
+      "tags": [],
+      "checked_at": "2026-12-31",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001546189/dba40b73-d52c-4c60-846c-fbac8875b9ea.jpeg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p00e8fdd42a17.jpg"
+    },
     {
       "date": "2026-12-30",
       "site": "東京R不動産",
@@ -8242,5 +8263,5 @@
       "image_thumb": "14075a8b43d3.jpg"
     }
   ],
-  "checked_at": "2026-12-30"
+  "checked_at": "2026-12-31"
 }
