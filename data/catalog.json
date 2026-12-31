@@ -2,6 +2,10 @@
   "site_name": "個性派賃貸の新着まとめ",
   "dates": [
     {
+      "date": "2027-01-01",
+      "count": 6
+    },
+    {
       "date": "2026-12-31",
       "count": 1
     },
@@ -215,6 +219,108 @@
     }
   ],
   "listings": [
+    {
+      "date": "2027-01-01",
+      "site": "R-STORE",
+      "title": "永福町 ミドリ×コンクリ 205号室",
+      "area": "東京都杉並区和泉３丁目1-11",
+      "station": "永福町 徒歩4分",
+      "rent_total": 140000,
+      "rent_basis": "total",
+      "layout": "1LDK",
+      "sqm": 31.06,
+      "url": "https://www.r-store.jp/chintai/room/225073",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://cf.r-store.jp/photo/roominfo/photo/building/243268/243268_01_size6.webp",
+      "image_thumb": "pff4353938494.jpg"
+    },
+    {
+      "date": "2027-01-01",
+      "site": "R-STORE",
+      "title": "久我山 夜こそ本気です 303号室",
+      "area": "東京都杉並区久我山２丁目7-7",
+      "station": "久我山 徒歩7分",
+      "rent_total": 105000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 19.77,
+      "url": "https://www.r-store.jp/chintai/room/225097",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://cf.r-store.jp/photo/roominfo/photo/building/243292/243292_01_size6.webp",
+      "image_thumb": "p155c4d8ab24e.jpg"
+    },
+    {
+      "date": "2027-01-01",
+      "site": "東京R不動産",
+      "title": "西荻ミニマルライフ",
+      "area": "杉並区西荻北",
+      "station": "西荻窪 徒歩5分",
+      "rent_total": 79000,
+      "rent_basis": "total",
+      "layout": "",
+      "sqm": 19.82,
+      "url": "https://www.realtokyoestate.co.jp/estate.php?n=28363",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://assets.realtokyoestate.co.jp/tokyo/estate/6006_1550586208_6_ORIG.jpg",
+      "image_thumb": "pbcce3d4ff636.jpg"
+    },
+    {
+      "date": "2027-01-01",
+      "site": "東京R不動産",
+      "title": "潤う緑を目の前に",
+      "area": "台東区谷中",
+      "station": "根津 徒歩4分",
+      "rent_total": 225000,
+      "rent_basis": "total",
+      "layout": "ワンルーム",
+      "sqm": 51.66,
+      "url": "https://www.realtokyoestate.co.jp/estate.php?n=28359",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://assets.realtokyoestate.co.jp/tokyo/estate/28359_1798651003_3_ORIG.jpg",
+      "image_thumb": "p4518f8101058.jpg"
+    },
+    {
+      "date": "2027-01-01",
+      "site": "goodroom",
+      "title": "上と下で、リズムをつけて",
+      "area": "東京都文京区水道２丁目１８－２",
+      "station": "江戸川橋 徒歩7分",
+      "rent_total": 203000,
+      "rent_basis": "total",
+      "layout": "1LDK",
+      "sqm": 42.8,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001733875/",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001733875/heya_142543229.jpg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p212b687b2252.jpg"
+    },
+    {
+      "date": "2027-01-01",
+      "site": "goodroom",
+      "title": "TOMOS アーチに導かれて",
+      "area": "神奈川県横浜市鶴見区東寺尾1-26-6",
+      "station": "菊名駅 バス11分 東高校前停 徒歩1分",
+      "rent_total": 82000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 32.4,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001475774/",
+      "tags": [],
+      "checked_at": "2027-01-01",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001475774/48f4e069-71e5-4e9b-bb27-09bc31442daa.JPG/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "pc5becbb8ceee.jpg"
+    },
     {
       "date": "2026-12-31",
       "site": "goodroom",
@@ -8263,5 +8369,5 @@
       "image_thumb": "14075a8b43d3.jpg"
     }
   ],
-  "checked_at": "2026-12-31"
+  "checked_at": "2027-01-01"
 }

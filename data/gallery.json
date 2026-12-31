@@ -4869,5 +4869,77 @@
   "status": "ok",
   "plan": "gallery/p00e8fdd42a17-plan.jpg",
   "plan_checked": "2026-12-31"
+ },
+ "https://www.r-store.jp/chintai/room/225073": {
+  "images": [
+   "gallery/pff4353938494-2.jpg",
+   "gallery/pff4353938494-3.jpg",
+   "gallery/pff4353938494-4.jpg",
+   "gallery/pff4353938494-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": "gallery/pff4353938494-plan.jpg",
+  "plan_checked": "2027-01-01"
+ },
+ "https://www.r-store.jp/chintai/room/225097": {
+  "images": [
+   "gallery/p155c4d8ab24e-2.jpg",
+   "gallery/p155c4d8ab24e-3.jpg",
+   "gallery/p155c4d8ab24e-4.jpg",
+   "gallery/p155c4d8ab24e-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": "gallery/p155c4d8ab24e-plan.jpg",
+  "plan_checked": "2027-01-01"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=28363": {
+  "images": [
+   "gallery/pbcce3d4ff636-2.jpg",
+   "gallery/pbcce3d4ff636-3.jpg",
+   "gallery/pbcce3d4ff636-4.jpg",
+   "gallery/pbcce3d4ff636-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": "gallery/pbcce3d4ff636-plan.jpg",
+  "plan_checked": "2027-01-01"
+ },
+ "https://www.realtokyoestate.co.jp/estate.php?n=28359": {
+  "images": [
+   "gallery/p4518f8101058-2.jpg",
+   "gallery/p4518f8101058-3.jpg",
+   "gallery/p4518f8101058-4.jpg",
+   "gallery/p4518f8101058-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": "gallery/p4518f8101058-plan.jpg",
+  "plan_checked": "2027-01-01"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001733875/": {
+  "images": [
+   "gallery/p212b687b2252-2.jpg",
+   "gallery/p212b687b2252-3.jpg",
+   "gallery/p212b687b2252-4.jpg",
+   "gallery/p212b687b2252-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": "gallery/p212b687b2252-plan.jpg",
+  "plan_checked": "2027-01-01"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001475774/": {
+  "images": [
+   "gallery/pc5becbb8ceee-2.jpg",
+   "gallery/pc5becbb8ceee-3.jpg",
+   "gallery/pc5becbb8ceee-4.jpg",
+   "gallery/pc5becbb8ceee-5.jpg"
+  ],
+  "checked": "2027-01-01",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2027-01-01"
  }
 }
