@@ -2,6 +2,10 @@
   "site_name": "個性派賃貸の新着まとめ",
   "dates": [
     {
+      "date": "2027-01-02",
+      "count": 1
+    },
+    {
       "date": "2027-01-01",
       "count": 6
     },
@@ -219,6 +223,23 @@
     }
   ],
   "listings": [
+    {
+      "date": "2027-01-02",
+      "site": "goodroom",
+      "title": "光が魅せる世界",
+      "area": "東京都大田区池上４ー３２ー８",
+      "station": "池上 徒歩2分",
+      "rent_total": 115000,
+      "rent_basis": "total",
+      "layout": "1R",
+      "sqm": 20.3,
+      "url": "https://www.goodrooms.jp/tokyo/detail/001/1001141625/",
+      "tags": [],
+      "checked_at": "2027-01-02",
+      "image": "",
+      "image_src": "https://livingpass-image.goodrooms.jp/optimize/hotelstay/original/rental_room_coverage/1001141625/2e3d6f9d-f890-455a-9965-5768ec678505.jpeg/d720x480/bffffff/q85/image.jpg",
+      "image_thumb": "p9f9de854dfe0.jpg"
+    },
     {
       "date": "2027-01-01",
       "site": "R-STORE",
@@ -8369,5 +8390,5 @@
       "image_thumb": "14075a8b43d3.jpg"
     }
   ],
-  "checked_at": "2027-01-01"
+  "checked_at": "2027-01-02"
 }

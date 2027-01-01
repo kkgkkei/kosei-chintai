@@ -4941,5 +4941,17 @@
   "status": "ok",
   "plan": null,
   "plan_checked": "2027-01-01"
+ },
+ "https://www.goodrooms.jp/tokyo/detail/001/1001141625/": {
+  "images": [
+   "gallery/p9f9de854dfe0-2.jpg",
+   "gallery/p9f9de854dfe0-3.jpg",
+   "gallery/p9f9de854dfe0-4.jpg",
+   "gallery/p9f9de854dfe0-5.jpg"
+  ],
+  "checked": "2027-01-02",
+  "status": "ok",
+  "plan": null,
+  "plan_checked": "2027-01-02"
  }
 }
